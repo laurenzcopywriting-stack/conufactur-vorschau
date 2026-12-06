@@ -1,0 +1,73 @@
+
+.usp { list-style: none; margin: clamp(28px, 4vw, 44px) 0 0; padding: 0; }
+.usp__zeile {
+  display: grid; grid-template-columns: minmax(0, 1fr); gap: 4px 0;
+  padding: clamp(26px, 4vw, 48px) 0;
+  border-top: 1px solid var(--line);
+}
+.usp__zeile:last-child { border-bottom: 1px solid var(--line); }
+.usp__nr {
+  font-family: var(--font-serif); font-weight: 300; font-optical-sizing: auto;
+  font-size: clamp(3.4rem, 12vw, 7.5rem); line-height: 0.86; letter-spacing: -0.04em;
+  color: var(--sand); font-variant-numeric: lining-nums tabular-nums;
+}
+.usp__text h3 {
+  font-family: var(--font-serif); font-weight: 400; font-optical-sizing: auto;
+  font-size: clamp(1.45rem, 1.1rem + 1.4vw, 2.3rem); line-height: 1.12; letter-spacing: -0.015em;
+  margin: 0 0 12px; max-width: 22ch;
+}
+.usp__text p { max-width: 52ch; margin: 0 0 10px; }
+.usp__text p:last-child { margin-bottom: 0; }
+
+@media (min-width: 860px) {
+  .usp__zeile { grid-template-columns: minmax(0, 0.42fr) minmax(0, 1fr); align-items: start; gap: 0 clamp(24px, 4vw, 56px); }
+  .usp__zeile:nth-child(2) .usp__text { padding-left: clamp(0px, 6vw, 96px); }
+}
+
+.spur { position: relative; margin-top: 32px; }
+.spur__schritte { list-style: none; margin: 0; padding: 0; display: grid; gap: 28px; }
+.spur__schritt { position: relative; padding-left: 40px; max-width: 46ch; }
+.spur__schritt strong { display: block; font-family: var(--font-serif); font-weight: 400; font-size: var(--fs-h3); line-height: 1.18; margin-bottom: 6px; color: var(--text); }
+.spur__punkt {
+  position: absolute; left: 0; top: 0.45em; width: 15px; height: 15px; border-radius: 50%;
+  background: var(--sand); box-shadow: 0 0 0 5px #0A1716;
+}
+.spur__bahn { position: absolute; left: 7px; top: 10px; bottom: 10px; width: 1px; background: var(--line-strong); }
+.spur__fuellung { position: absolute; inset: 0; background: var(--sand); transform-origin: 50% 0; }
+
+@media (min-width: 860px) {
+  .spur { padding-top: 34px; }
+  .spur__schritte { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(20px, 3vw, 40px); }
+  .spur__schritt { padding-left: 0; padding-top: 28px; }
+  .spur__schritt strong { font-size: clamp(1.1rem, 0.55rem + 1vw, 1.4rem); hyphens: auto; -webkit-hyphens: auto; }
+  .spur__punkt { top: -34px; left: 0; }
+  .spur__bahn { left: 7px; right: 0; top: 7px; bottom: auto; width: auto; height: 1px; }
+  .spur__fuellung { transform-origin: 0 50%; }
+}
+
+.ergebnis { overflow-x: clip; display: grid; gap: clamp(40px, 7vw, 88px); }
+.ergebnis__zeile { display: grid; gap: 8px; align-items: end; }
+.ergebnis__zahl {
+  margin: 0; font-family: var(--font-serif); font-weight: 300; font-optical-sizing: auto;
+  font-size: clamp(5rem, 22vw, 13rem); line-height: 0.82; letter-spacing: -0.05em;
+  color: var(--sand); font-variant-numeric: lining-nums;
+}
+.ergebnis__text h3 { font-family: var(--font-serif); font-weight: 400; max-width: 24ch; margin: 0; }
+.ergebnis__text .card__label { margin-bottom: 12px; }
+
+@media (min-width: 860px) {
+  .ergebnis__zeile { grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: clamp(24px, 4vw, 64px); }
+  .ergebnis__zeile--gespiegelt .ergebnis__zahl { order: 2; text-align: right; }
+  .ergebnis__zeile--gespiegelt .ergebnis__text { order: 1; }
+}
+
+.bild { display: block; width: 120px; height: 72px; margin: 0 0 22px; overflow: visible; }
+.bild rect, .bild line, .bild circle { fill: none; stroke: var(--line-strong); stroke-width: 1.2; vector-effect: non-scaling-stroke; }
+.bild .bild__ihr, .bild .bild__sie { fill: var(--sand); stroke: none; }
+.bild__folie--vorlage rect, .bild__folie--vorlage line { stroke: var(--sand); }
+.bild .bild__team { opacity: 0.35; }
+.bild .bild__ast { stroke-dasharray: 60; stroke-dashoffset: 0; }
+.bild .bild__quelle, .bild .bild__begleiter, .bild .bild__spur { stroke: var(--sand); }
+.bild .bild__begleiter { fill: var(--sand); }
+.bild .bild__ziel { stroke: var(--sand); stroke-dasharray: 3 4; }
+.bild .bild__workshop { opacity: 0.5; }
