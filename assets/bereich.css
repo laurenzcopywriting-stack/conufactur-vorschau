@@ -93,3 +93,40 @@
 .einsicht__inner .reasons__end { margin: 28px 0 0; }
 .einsicht__inner .paisa__resolve { margin: clamp(48px, 7vw, 72px) 0 0; }
 .einsicht__spur { margin-top: clamp(40px, 6vw, 64px); }
+
+/* ---------- 7 · Interaktive Regler im WKI-Abschnitt (08.12.2026) ----------
+   Nativer <input type="range">, damit Tastatur, Touch und Screenreader ohne Zusatzcode gehen.
+   Bahn, Striche und Füllung liegen darunter; --r = Daumenradius, damit Striche und Daumen deckungsgleich sind. */
+.skala__hinweis { text-align: center; margin: 0 auto 28px; color: var(--text-2); max-width: 62ch; }
+.card--skala { display: flex; flex-direction: column; }
+.card--skala > p:not(.card__label):not(.skala__pole) { flex: 1 1 auto; }
+.skala { margin-top: 22px; }
+.skala__bahn { position: relative; height: 36px; --r: 10px; }
+.skala__bahn::before { content: ""; position: absolute; left: var(--r); right: var(--r); top: 50%; height: 1px; background: var(--line-strong); }
+.skala__strich { position: absolute; top: 50%; width: 1px; height: 11px; margin: -5.5px 0 0 -0.5px; background: var(--line-strong);
+  left: calc(var(--r) + (100% - 2 * var(--r)) * var(--i)); }
+.skala__fuellung { position: absolute; left: var(--r); top: 50%; height: 2px; margin-top: -1px; background: var(--sand);
+  width: calc((100% - 2 * var(--r)) * var(--v)); transition: width .12s ease-out; }
+.skala__regler { -webkit-appearance: none; appearance: none; position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; background: transparent; cursor: pointer; }
+.skala__regler::-webkit-slider-runnable-track { height: 36px; background: transparent; }
+.skala__regler::-webkit-slider-thumb { -webkit-appearance: none; width: 20px; height: 20px; margin-top: 8px; border: 0; border-radius: 50%; background: var(--sand); }
+.skala__regler::-moz-range-track { height: 36px; background: transparent; }
+.skala__regler::-moz-range-thumb { width: 20px; height: 20px; border: 0; border-radius: 50%; background: var(--sand); }
+.skala__regler:focus { outline: none; }
+.skala__regler:focus-visible::-webkit-slider-thumb { box-shadow: 0 0 0 3px var(--ground), 0 0 0 5px var(--text); }
+.skala__regler:focus-visible::-moz-range-thumb { box-shadow: 0 0 0 3px var(--ground), 0 0 0 5px var(--text); }
+.skala__pole { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; margin: 4px 0 0; font-size: var(--fs-small, .875rem); color: var(--text-2); }
+.skala__wert { font-family: var(--font-serif); font-size: 1.35rem; line-height: 1; color: var(--sand); }
+@media (prefers-reduced-motion: reduce) { .skala__fuellung { transition: none; } }
+.skala__ergebnis { max-width: 640px; margin: clamp(36px, 5vw, 56px) auto 0; text-align: center; }
+.skala__ergebnis-text { margin: 0 0 24px; color: var(--text-2); font-size: var(--fs-lead); line-height: 1.5; min-height: 6.5em; }
+.skala__ergebnis-text p { margin: 0 0 10px; }
+.skala__ergebnis-text .skala__titel { font-family: var(--font-serif); font-weight: 400; font-size: clamp(1.5rem, 2.6vw, 2rem); line-height: 1.15; color: var(--text); margin-bottom: 12px; text-wrap: balance; }
+.skala__ansatz { color: var(--text); }
+.skala__ansatz span { display: block; margin-bottom: 4px; font-family: var(--font-head); font-weight: 500; font-size: 0.78rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--sand); }
+.skala__fussnote { margin: 0 0 22px; font-size: var(--fs-small, .875rem); color: var(--text-2); }
+
+/* Sterne vor einer Bewertung (Laurenz 08.12.: „Sternebewertung, Punkte ist mehrdeutig“). --wert 0–5 füllt anteilig. */
+.sterne { position: relative; display: block; width: max-content; margin-bottom: 4px; font-style: normal; letter-spacing: 3px; color: var(--line-strong); font-size: 1rem; line-height: 1; }
+.sterne::before { content: "★★★★★"; }
+.sterne::after { content: "★★★★★"; position: absolute; left: 0; top: 0; overflow: hidden; white-space: nowrap; color: var(--sand); width: calc(var(--wert) / 5 * 100%); }

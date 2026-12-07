@@ -1,0 +1,23 @@
+:root {
+  color-scheme: light;
+  --ground: #FBFBFB;
+  --surface: #EEF4F3;
+  --surface-2: #E2EEED;
+  --film: #DCEBEA;
+  --band: #B4DCDC;
+  --text: #0B2423;
+  --text-2: rgba(11, 36, 35, 0.8);
+  --text-3: rgba(11, 36, 35, 0.68);
+  --line: rgba(11, 36, 35, 0.14);
+  --line-strong: rgba(11, 36, 35, 0.45);
+  --sand: #003C3C;
+  --sand-hover: #0B5454;
+  --kultur-line: rgba(11, 36, 35, 0.6);
+  --white: #0B2423;
+  --font-serif: var(--font-head);
+}
+.site-header { background: rgba(251, 251, 251, 0.97); }
+.btn:not(.btn--ghost) { color: #FBFBFB; }
+.btn:not(.btn--ghost):hover { color: #FBFBFB; }
+h1, h2, .fs-display { letter-spacing: -0.035em; font-weight: 600; }
+h1 em, h2 em, h3 em { font-style: normal; color: var(--sand); }

@@ -501,6 +501,7 @@
     var maxScroll = document.documentElement.scrollHeight - vh;
     var span = footer.offsetHeight + vh * 0.6;
     var p = Math.min(1, Math.max(0, (window.scrollY - (maxScroll - span)) / span));
+    band.style.setProperty('--p', p.toFixed(3));   /* diagonale Drift, CSS: .footer-faeden */
     var idx = naechstes(bildZu(p));
     if (idx < 0 || idx === letzter) return;
     letzter = idx;

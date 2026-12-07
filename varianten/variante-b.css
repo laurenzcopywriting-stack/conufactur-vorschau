@@ -1,0 +1,19 @@
+:root {
+  --ground: #022F2E;
+  --surface: #063A39;
+  --surface-2: #0A4443;
+  --film: #05403F;
+  --band: rgba(1, 34, 33, 0.82);
+  --text: #F3F1EA;
+  --text-2: rgba(243, 241, 234, 0.8);
+  --text-3: rgba(243, 241, 234, 0.68);
+  --sand: #B4DCDC;
+  --sand-hover: #CFE9E9;
+}
+body { background: transparent; }
+.site-header { background: rgba(2, 47, 46, 0.96); }
+.gewebe {
+  position: fixed; inset: 0; z-index: -1; width: 100%; height: 100%;
+  opacity: 0.34; filter: saturate(0.45) brightness(0.9); pointer-events: none;
+}
+.site-footer { background: var(--band); } /* gleicher Ton wie das Abschlussband darüber: keine Kante, die Fäden laufen durch */
