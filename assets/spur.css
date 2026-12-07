@@ -1,0 +1,13 @@
+.spur { position: relative; }
+.spur__schritte { list-style: none; margin: 0; padding: 0; display: grid; gap: 28px; }
+.spur__schritt { position: relative; padding-left: 40px; max-width: 46ch; color: var(--text-2); }
+.spur__schritt strong {
+  display: block; font-family: var(--font-serif); font-weight: 400; font-size: var(--fs-h3);
+  line-height: 1.18; margin-bottom: 6px; color: var(--text);
+}
+.spur__punkt {
+  position: absolute; left: 0; top: 0.45em; width: 15px; height: 15px; border-radius: 50%;
+  background: var(--sand); box-shadow: 0 0 0 5px #0A1716;
+}
+.spur__bahn { position: absolute; left: 7px; top: 10px; bottom: 10px; width: 1px; background: var(--line-strong); }
+.spur__fuellung { position: absolute; inset: 0; background: var(--sand); transform-origin: 50% 0; }

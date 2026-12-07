@@ -1,4 +1,4 @@
-
+/* ---------- Schriften (lokal) ---------- */
 @font-face {
   font-family: "Fraunces";
   src: url("fonts/fraunces-latin-standard-normal.woff2") format("woff2");
@@ -36,6 +36,7 @@
   unicode-range: U+0100-02AF, U+0304, U+0308, U+0329, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
 }
 
+/* ---------- Farb- und Typo-Tokens ---------- */
 :root {
   color-scheme: dark;
 
@@ -53,6 +54,7 @@
   --sand-hover: #D9C9A9;
   --kultur-line: rgba(240, 236, 228, 0.62);
 
+  /* Namen der hellen Fassung, damit Inline-Stile weiter greifen */
   --petrol: #003C3C;
   --white: var(--text);
   --ink: var(--text);
@@ -63,6 +65,7 @@
   --font-head: "Space Grotesk", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
   --font-body: var(--font-head);
 
+  /* Schrift an beide Achsen gekoppelt (Breite und Höhe), siehe Stilvorlage §3 */
   --fs-display: clamp(2.45rem, min(6.6vw, 12vh), 6.1rem);
   --fs-page: clamp(2.25rem, min(5.2vw, 10vh), 4.6rem);
   --fs-h2: clamp(2rem, min(4.6vw, 9vh), 3.9rem);
@@ -111,6 +114,7 @@ body {
 
 img, svg { display: block; max-width: 100%; }
 
+/* ---------- Überschriften: große Serif, eng gesetzt ---------- */
 h1, h2, h3, h4 {
   color: var(--text);
   margin: 0 0 0.5em;
@@ -129,6 +133,7 @@ h4 { font-family: var(--font-head); font-size: 1.05rem; font-weight: 600; line-h
 p { margin: 0 0 1em; text-wrap: pretty; }
 strong, b { font-weight: 600; }
 
+/* Ein Akzentwort je Überschrift: kursiv und in Sand (nur Markup, kein Wortlaut geändert) */
 h1 em, h2 em {
   font-style: italic;
   font-weight: inherit;
@@ -136,6 +141,7 @@ h1 em, h2 em {
   text-decoration: none;
 }
 
+/* Lange deutsche Wörter: lieber trennen als mitten im Wort brechen */
 h1, h2, h3 { -webkit-hyphens: auto; hyphens: auto; hyphenate-limit-chars: 10 4 4; }
 
 a { color: var(--text); text-decoration-color: var(--sand); text-decoration-thickness: 1px; text-underline-offset: 0.2em; }
@@ -165,7 +171,9 @@ a:hover { text-decoration-thickness: 2px; color: var(--sand); }
 .wrap { width: 100%; max-width: var(--wrap); margin: 0 auto; padding: 0 var(--gutter); }
 .measure { max-width: var(--measure); }
 
+/* Platzhalter-Tags (.ph) gibt es nicht mehr: offene Freigaben stehen nur als HTML-Kommentar und data-freigabe="offen". */
 
+/* ---------- Kopfzeile ---------- */
 .site-header {
   position: sticky; top: 0; z-index: 50;
   background: rgba(10, 23, 22, 0.97);
@@ -198,6 +206,7 @@ a:hover { text-decoration-thickness: 2px; color: var(--sand); }
 .nav-main a[aria-current="page"] { color: var(--text); text-decoration: underline; text-decoration-color: var(--sand); text-decoration-thickness: 2px; text-underline-offset: 8px; }
 .header-actions { display: flex; align-items: center; gap: 8px; }
 
+/* Menü als <details>: funktioniert ohne JavaScript */
 .menu { position: relative; }
 .menu > summary {
   list-style: none; cursor: pointer;
@@ -232,6 +241,7 @@ a:hover { text-decoration-thickness: 2px; color: var(--sand); }
 .menu__panel a:hover { background: var(--surface); color: var(--sand); }
 .menu__panel li.sep { border-top: 1px solid var(--line); margin-top: 6px; padding-top: 6px; }
 
+/* ---------- Knöpfe: voll rund, eine Füllfarbe (Sand) ---------- */
 .btn {
   display: inline-flex; align-items: center; justify-content: center; gap: 10px;
   min-height: 50px; padding: 0 26px;
@@ -259,6 +269,7 @@ a:hover { text-decoration-thickness: 2px; color: var(--sand); }
 }
 .textlink:hover { color: var(--sand); text-decoration-thickness: 2px; }
 
+/* ---------- Abschnitte: ein Ton, Petrol nur als Stich ---------- */
 main { position: relative; }
 .section { padding: var(--section) 0; position: relative; }
 .section--tint, .section--agave { background: transparent; }
@@ -267,6 +278,7 @@ main { position: relative; }
 .section--lg { padding: calc(var(--section) * 1.15) 0; }
 .section--sm { padding: clamp(56px, 8vw, 96px) 0; }
 
+/* Kicker: winzig, weit gesperrt, Großbuchstaben, in Sand (Signatur der Stilvorlage) */
 .kicker {
   font-family: var(--font-head);
   font-weight: 500;
@@ -284,6 +296,7 @@ main { position: relative; }
 .muted { color: var(--text-2); }
 .section-head { margin-bottom: clamp(40px, 6vw, 72px); }
 
+/* ---------- Hero ---------- */
 .hero { padding: clamp(48px, 9vw, 112px) 0 clamp(48px, 8vw, 96px); position: relative; }
 .hero h1 { max-width: 17ch; }
 .hero .lead { max-width: 52ch; margin-bottom: 28px; }
@@ -300,16 +313,22 @@ main { position: relative; }
 .hero__row .lead { margin: 0; max-width: 46ch; color: var(--text-2); }
 .hero--solo .hero__actions { margin: 0; }
 
+/* 100vw-Linien unten: bei klassischen Scrollbalken (Windows) ist 100vw breiter als der Inhalt; clip verhindert
+   den Querscroll, ohne einen Scroll-Container zu erzeugen (Sticky bleibt intakt). */
 .hero, .page-hero { overflow-x: clip; }
 
+/* Die zwei Linien als ruhiger Endzustand (ohne JS / reduzierte Bewegung):
+   oben Strategie (Sand, kräftiger), darunter Mensch/Kultur (gebrochenes Weiß, dünner). Volle Breite. */
 .hero__row::before, .hero__row::after,
 .page-hero::before, .page-hero::after {
   content: ""; position: absolute; left: calc(50% - 50vw); width: 100vw; pointer-events: none;
 }
 .hero__row::before { top: 0; height: 1.5px; background: var(--sand); }
 .hero__row::after { top: var(--linien-d); height: 1px; background: var(--kultur-line); }
+/* Mit aktiver Linien-Szene zeichnet das SVG beide Linien an genau dieser Stelle weiter. */
 .linien-an .hero__row::before, .linien-an .hero__row::after { visibility: hidden; }
 
+/* ---------- Imagefilm (Platzhalter bis zum Dreh) ---------- */
 .film { padding: clamp(8px, 2vw, 24px) 0 var(--section); position: relative; }
 .film__frame {
   position: relative; margin: 0 auto;
@@ -337,6 +356,7 @@ main { position: relative; }
   font-size: 0.82rem; letter-spacing: 0.08em; color: var(--text-2);
 }
 
+/* ---------- Belege ---------- */
 .proof { padding: 0 0 var(--section); position: relative; }
 .marquee { position: relative; display: flex; align-items: center; gap: 12px; }
 .marquee__viewport { overflow: hidden; flex: 1; min-width: 0;
@@ -348,6 +368,7 @@ main { position: relative; }
   display: flex; align-items: center; justify-content: center;
   height: clamp(48px, 7vw, 64px); padding: 0 clamp(22px, 3.6vw, 44px);
 }
+/* Logos auf Dunkel: hell und einfarbig, ~70 % Deckkraft */
 .marquee__list img {
   display: block; height: clamp(20px, 3vw, 27px); width: auto; max-width: 150px; object-fit: contain;
   filter: brightness(0) invert(0.93) sepia(0.12); opacity: 0.7; transition: opacity 0.2s ease-out;
@@ -380,6 +401,7 @@ main { position: relative; }
 .stat__zaehler { white-space: nowrap; }
 .stat__label { display: block; color: var(--text-2); font-size: var(--fs-small); line-height: 1.5; max-width: 26ch; }
 
+/* ---------- Karten: Tonstufe statt Rahmen und Schatten ---------- */
 .cards { display: grid; gap: 16px; }
 .card {
   background: var(--surface); border: 0; border-radius: var(--radius);
@@ -398,6 +420,7 @@ main { position: relative; }
 .card--dark .card__label { color: var(--sand); }
 .card__num { font-family: var(--font-serif); font-weight: 340; font-size: clamp(2.4rem, 5vw, 3.2rem); line-height: 1; color: var(--sand); margin: 0 0 14px; letter-spacing: -0.03em; }
 
+/* Einstiegsblöcke: ganze Karte ist Link */
 .entry { position: relative; padding-right: 76px; transition: background-color 0.18s ease-out; }
 .entry h3 { margin-bottom: 8px; }
 .entry a { text-decoration: none; color: var(--text); }
@@ -414,6 +437,7 @@ main { position: relative; }
 .entry__arrow svg { width: 18px; height: 18px; }
 .entry p { margin: 0; color: var(--text-2); }
 
+/* ---------- Häkchen- und Kreuzlisten (Icons per CSS auf Dunkel umgefärbt) ---------- */
 .checks, .crosses { list-style: none; margin: 0; padding: 0; display: grid; gap: 16px; }
 .checks li, .crosses li { display: grid; grid-template-columns: 24px 1fr; gap: 14px; align-items: start; }
 .checks li > svg, .crosses li > svg { width: 24px; height: 24px; margin-top: 0.12em; overflow: visible; }
@@ -423,11 +447,13 @@ main { position: relative; }
 .crosses svg path { stroke: var(--text-2); stroke-width: 1.8px; }
 .hero .checks { max-width: 60ch; }
 
+/* ---------- Grenzen / Passung ---------- */
 .two-col { display: grid; gap: clamp(40px, 6vw, 72px); }
 .panel { padding: clamp(28px, 4.5vw, 56px); background: var(--surface); }
 .panel--dark { background: var(--film); }
 .panel h2 { font-size: var(--fs-h2-side); }
 
+/* ---------- Growth Formula ---------- */
 .formel { margin: 36px 0 0; padding: clamp(24px, 4vw, 44px) clamp(18px, 3vw, 36px); background: transparent; }
 .formel__eq { display: grid; gap: 22px; align-items: center; }
 .formel__lhs { font-family: var(--font-serif); font-weight: 380; color: var(--text);
@@ -443,6 +469,7 @@ main { position: relative; }
 .chip { background: var(--ground); }   /* deckt die Linien ab, wo sie hinter der Formel laufen */
 .chip--strategie { color: var(--sand); box-shadow: inset 0 0 0 1px rgba(201, 180, 142, 0.7); font-weight: 600; }
 .chip--kultur { color: var(--text); box-shadow: inset 0 0 0 1px var(--line-strong); }
+/* Bruchstrich = die zwei Linien: oben Strategie (Sand), unten Mensch/Kultur (gebrochenes Weiß) */
 .formel__strich {
   height: 7px; margin: 0; padding: 0; border: 0;
   border-top: 1.5px solid var(--sand); border-bottom: 1px solid var(--kultur-line);
@@ -455,6 +482,10 @@ main { position: relative; }
 .swatch--strategie { height: 1.5px; background: var(--sand); }
 .swatch--kultur { height: 1px; background: var(--kultur-line); }
 
+/* ---------- PAISA-Szene „A + B“ ----------
+   Grundzustand im CSS = Endzustand (Formel komplett). Das Skript setzt nur ab 1100 px und ohne reduzierte
+   Bewegung Inline-Transforms auf [data-formel]-Elemente. Keine CSS-Transitions oder Animationen auf diesen
+   Elementen (Doppelanimation ausgeschlossen). */
 .paisa__grid { display: grid; gap: 28px; }
 .paisa__formel { order: 0; }
 .paisa__steps { display: grid; gap: clamp(48px, 8vw, 72px); }
@@ -464,6 +495,7 @@ main { position: relative; }
 .paisa__resolve strong { font-weight: 400; }
 .paisa .paisa__grid { margin-top: clamp(64px, 10vw, 128px); }
 
+/* Leserstimme, sechs Schmerzkarten */
 .inner-voice { font-size: var(--fs-lead); line-height: 1.55; color: var(--text-2); font-weight: 400; }
 .inner-voice q { quotes: "„" "“"; font-family: var(--font-serif); font-weight: 380; font-style: italic; color: var(--text); font-size: 1.12em; }
 .pain__intro { margin: clamp(64px, 9vw, 112px) 0 28px; font-family: var(--font-head); font-weight: 500; font-size: 0.78rem; letter-spacing: 0.22em; text-transform: uppercase; color: var(--sand); }
@@ -473,6 +505,7 @@ main { position: relative; }
 .pain strong { display: block; font-family: var(--font-serif); font-weight: 400; font-size: 1.35rem; line-height: 1.2; letter-spacing: -0.01em; color: var(--text); margin-bottom: 10px; }
 .pain__end { margin: 36px auto 0; font-family: var(--font-serif); font-style: italic; font-weight: 380; font-size: clamp(1.35rem, 2.8vw, 1.75rem); line-height: 1.3; color: var(--text); max-width: 32ch; }
 
+/* Zwei Gründe nebeneinander; die Lücke dazwischen trägt ohne Linien-Szene eine gestrichelte Trennung */
 .reasons { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(24px, 5vw, 56px); position: relative; }
 .reasons::after { content: ""; position: absolute; top: 4px; bottom: 4px; left: 50%; width: 0; border-left: 1px dashed var(--line-strong); }
 .reasons__col { margin: 0; font-family: var(--font-serif); font-weight: 380; font-size: clamp(1.15rem, 2.2vw, 1.4rem); line-height: 1.25; padding: 14px 0 14px 16px; }
@@ -480,6 +513,7 @@ main { position: relative; }
 .reasons__col--teams { color: var(--text); border-left: 1px solid var(--kultur-line); }
 .reasons__end { margin: 28px 0 0; font-family: var(--font-serif); font-style: italic; font-weight: 380; font-size: clamp(1.4rem, 2.8vw, 1.9rem); line-height: 1.2; color: var(--text); }
 
+/* Formel in der Szene: Bruch unter der linken Seite, nicht daneben */
 .formel--szene { margin: 0; }
 .formel--szene .formel__eq { grid-template-columns: 1fr !important; gap: 20px; }
 .formel--szene .formel__lhs { max-width: none; text-align: center; }
@@ -487,6 +521,7 @@ main { position: relative; }
 .formel--szene .chip { font-size: 0.95rem; padding: 6px 11px; min-height: 38px; }
 .formel--szene .formel__zeile { gap: 8px 6px; }
 
+/* Lösung: Marken wie die Formelzeilen (Linie statt Fläche) */
 .map-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 18px; }
 .map-list__item { display: grid; grid-template-columns: 22px 1fr; gap: 16px; align-items: start; }
 .map-mark { width: 22px; margin-top: 0.82em; }
@@ -496,12 +531,14 @@ main { position: relative; }
 .map-list__item > span:last-child { color: var(--text-2); }
 .map-list__item strong { color: var(--text); }
 
+/* ---------- Ergebnisse ---------- */
 .bignum { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 16px; margin-bottom: 20px; }
 .bignum__num { font-family: var(--font-serif); font-weight: 300; color: var(--sand);
   font-size: clamp(4.5rem, 18vw, 9rem); line-height: 0.9; letter-spacing: -0.04em; font-variant-numeric: lining-nums tabular-nums; }
 .bignum__num--2 { font-size: clamp(3rem, 11vw, 5.5rem); }
 .bignum__text { font-weight: 500; font-size: clamp(1.1rem, 2.6vw, 1.35rem); color: var(--text); max-width: 26ch; line-height: 1.3; }
 
+/* Zahlenband: die eine große Zahl als Höhepunkt */
 .numband { display: grid; gap: 40px; margin: 0 0 clamp(64px, 9vw, 120px); }
 .numband__item { border-top: 1px solid var(--line); padding-top: 22px; }
 .numband__num { display: block; font-family: var(--font-serif); font-weight: 300; color: var(--sand);
@@ -523,6 +560,7 @@ main { position: relative; }
 .quote-ph { margin-top: clamp(32px, 5vw, 48px); }
 .quote-ph.statement { margin-top: clamp(72px, 10vw, 128px); }
 
+/* Fallkarten Problem / Lösung / Ergebnis */
 .case { margin: 4px 0 0; display: grid; gap: 14px; }
 .case__row { display: grid; gap: 4px; padding-top: 14px; border-top: 1px solid var(--line); align-content: start; }
 .case dt { font-weight: 500; font-size: 0.78rem; letter-spacing: 0.16em; text-transform: uppercase; color: var(--text-3); }
@@ -532,6 +570,7 @@ main { position: relative; }
 .case__row--ergebnis dd { font-family: var(--font-serif); font-weight: 400; color: var(--text); font-size: 1.15rem; line-height: 1.4; }
 .case-card .card__foot { margin-top: auto; padding-top: 18px; }
 .case-result { font-family: var(--font-serif); color: var(--text); font-size: 1.15rem; }
+/* Fallkarten: Beschriftungen über alle Karten auf einer Linie (zwei Karten ab 640 px, drei ab 960 px nebeneinander) */
 @supports (grid-template-rows: subgrid) {
   @media (min-width: 640px) {
     .cases { grid-auto-rows: auto; }
@@ -544,6 +583,7 @@ main { position: relative; }
   }
 }
 
+/* ---------- Ablauf ---------- */
 .steps { list-style: none; margin: 32px 0; padding: 0; display: grid; gap: 14px; counter-reset: step; }
 .steps li { background: var(--surface); padding: 26px 26px 26px 84px; position: relative; counter-increment: step; color: var(--text-2); border-radius: var(--radius); }
 .steps li::before {
@@ -562,6 +602,7 @@ main { position: relative; }
 }
 .steprow strong { font-family: var(--font-serif); font-weight: 400; color: var(--text); display: block; font-size: 1.3rem; line-height: 1.25; margin-bottom: 6px; }
 
+/* ---------- Team ---------- */
 .team-intro { display: grid; gap: clamp(28px, 5vw, 56px); align-items: start; }
 .portrait {
   aspect-ratio: 4 / 5; width: 100%;
@@ -595,6 +636,7 @@ main { position: relative; }
 .photo { width: 100%; height: auto; display: block; }
 .photo--portrait { aspect-ratio: 4 / 5; object-fit: cover; }
 .avatar { width: 72px; height: 72px; border-radius: 50%; object-fit: cover; display: block; }
+/* Teamfotos auf Dunkel: Graustufen, leicht abgedunkelt, damit sie nicht aus dem Grund springen */
 .member img, .photo, .avatar, .portrait img {
   background: var(--surface);
   filter: grayscale(1) contrast(1.06) brightness(0.88);
@@ -602,12 +644,14 @@ main { position: relative; }
 .team-grid--center { display: flex; flex-wrap: wrap; justify-content: center; --tg-gap: clamp(20px, 3vw, 32px); gap: var(--tg-gap); }
 .team-grid--center > li { flex: 0 1 calc((100% - var(--tg-gap)) / 2); min-width: 0; }
 
+/* Zitatband */
 .quoteband { max-width: 860px; margin: 0 auto; text-align: center; }
 .quoteband p { font-family: var(--font-serif); font-weight: 360; font-size: clamp(1.4rem, 3vw, 2rem); line-height: 1.35; color: var(--text); margin: 0 0 14px; letter-spacing: -0.01em; }
 .quoteband p strong { font-weight: 400; color: var(--sand); }
 .quoteband cite { color: var(--text-2); font-style: normal; font-size: var(--fs-small); }
 .quoteband blockquote p { font-style: italic; }
 
+/* ---------- Fragen ---------- */
 .faq { display: grid; gap: 0; max-width: 820px; }
 .faq details { border-top: 1px solid var(--line); }
 .faq details:last-child { border-bottom: 1px solid var(--line); }
@@ -629,6 +673,7 @@ main { position: relative; }
 .faq .faq__body { padding: 0 2px 22px; color: var(--text-2); }
 .faq .faq__body p:last-child { margin-bottom: 0; }
 .faq--2col { max-width: none; }
+/* Fragen offen (SEO/GEO): Frage als h3, Antwort als p, ab 900 px zweispaltig */
 .faq-open { display: grid; gap: 0 56px; }
 .faq-open__item { border-top: 1px solid var(--line); padding: 26px 0 28px; }
 .faq-open__item h3 { font-size: clamp(1.25rem, 1.1rem + 0.5vw, 1.5rem); line-height: 1.25; margin: 0 0 10px; }
@@ -637,9 +682,11 @@ main { position: relative; }
   .faq-open { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 
+/* ---------- Abschluss ---------- */
 .ways { display: grid; gap: 16px; margin: 36px 0 40px; }
 .way { border: 1px solid var(--line); padding: clamp(24px, 3vw, 32px); color: var(--text-2); }
 .way strong { font-family: var(--font-serif); font-weight: 400; display: block; font-size: 1.35rem; line-height: 1.25; margin-bottom: 8px; color: var(--text-2); }
+/* Weg 1 bewusst leiser (ohne Fläche, gedämpfte Schrift), Weg 2 mit Fläche, Sand-Rahmen und Nutzen-Bullets als klare Wahl */
 .way--active { background: var(--surface-2); border-color: rgba(201, 180, 142, 0.6); color: var(--text); }
 .way--active strong { color: var(--sand); font-size: 1.5rem; }
 .way__checks { margin-top: 22px; padding-top: 20px; border-top: 1px solid var(--line); gap: 14px; }
@@ -650,11 +697,14 @@ main { position: relative; }
 .cta-note { margin: 14px 0 0; font-size: var(--fs-small); color: var(--text-2); }
 .cta-block.center .cta-note { margin-left: auto; margin-right: auto; }
 
+/* ---------- Fußzeile ---------- */
 .site-footer { background: var(--ground); color: var(--text-2); border-top: 1px solid var(--line); padding: 40px 0 calc(40px + env(safe-area-inset-bottom)); font-size: var(--fs-small); }
 .site-footer ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 0; }
 .site-footer li { display: flex; align-items: center; min-height: 44px; }
 .site-footer a { color: var(--text); display: inline-flex; align-items: center; min-height: 44px; }
 
+/* ---------- Unterseiten ---------- */
+/* Ruhiger Linien-Akzent am Fuß des Kopfbereichs: dieselben zwei Linien wie auf der Startseite, unbewegt */
 .page-hero { padding: clamp(56px, 9vw, 120px) 0 clamp(56px, 8vw, 96px); position: relative; }
 .page-hero::before { bottom: var(--linien-d); height: 1.5px; background: var(--sand); }
 .page-hero::after { bottom: 0; height: 1px; background: var(--kultur-line); }
@@ -699,6 +749,7 @@ main { position: relative; }
 .breadcrumb { font-size: var(--fs-small); margin-bottom: 18px; color: var(--text-2); }
 .breadcrumb a { color: var(--text-2); }
 
+/* ---------- Layout-System: Statements, Splits, Panels ---------- */
 .statement { max-width: 860px; margin: 0 auto; text-align: center; }
 .statement .kicker { justify-content: center; }
 .statement h2 { font-size: var(--fs-h2); }
@@ -717,6 +768,7 @@ main { position: relative; }
 
 .hero__card { background: var(--surface); padding: clamp(22px, 3.5vw, 32px); }
 
+/* Geschichten-Headline: zentrierter Block */
 .stories-h, .statement h2.stories-h, .statement h3.stories-h {
   font-size: clamp(1.6rem, min(3.6vw, 6.5vh), 2.6rem); max-width: 26ch; margin-left: auto; margin-right: auto;
   line-height: 1.12; letter-spacing: -0.018em; -webkit-hyphens: manual; hyphens: manual;
@@ -724,13 +776,19 @@ main { position: relative; }
 
 .cards--4 { display: grid; gap: 16px; }
 
+/* ---------- Linien-Szene (Startseite): ein SVG hinter dem Inhalt ----------
+   Pfade werden bei Größenwechsel aus den Ankerpunkten der Seite berechnet. Beim Scrollen ändern sich nur
+   stroke-dashoffset und transform. Ohne JS gibt es das SVG nicht (ruhiger Endzustand: Doppelstriche im Hero
+   und im Formel-Bruch). Bei reduzierter Bewegung stehen beide Linien vollständig und unbewegt. */
 .linien { position: absolute; left: 0; top: 0; width: 100%; pointer-events: none; z-index: 0; overflow: hidden; }
 .linien path { fill: none; stroke-linecap: round; stroke-linejoin: round; }
 .linien .l-strategie { stroke: var(--sand); stroke-width: 1.5; }
 .linien .l-kultur { stroke: var(--kultur-line); stroke-width: 1; }
 .linien-an main > section, .linien-an main > .film { position: relative; z-index: 1; }
+/* Leerraum für die Kreuzung direkt unter „Beide laufen aneinander vorbei.“ (gestapeltes Layout) */
 @media (max-width: 1099.98px) { .linien-an .paisa__steps { gap: clamp(96px, 16vw, 136px); } }
 
+/* ---------- Sanftes Einblenden (nur mit JS, nie bei reduzierter Bewegung) ---------- */
 @media (prefers-reduced-motion: no-preference) {
   .js .reveal { opacity: 0; transform: translateY(18px); transition: opacity 0.9s cubic-bezier(0.16, 1, 0.3, 1), transform 0.9s cubic-bezier(0.16, 1, 0.3, 1); }
   .js .reveal.is-in { opacity: 1; transform: none; }
@@ -744,6 +802,7 @@ main { position: relative; }
   .menu__icon::before, .menu__icon::after, .faq summary::after, .btn, .btn__arrow, .skip-link, .entry, .entry__arrow { transition: none; }
 }
 
+/* ---------- Breakpoints ---------- */
 @media (max-width: 439px) {
   .logo { font-size: 1.12rem; }
   .header-actions { gap: 6px; }
@@ -806,6 +865,9 @@ main { position: relative; }
   .cards--4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 }
 
+/* Formel direkt nach der Doppelpunkt-Zeile.
+   Unter 1100 px: gestapelt, Formel folgt im Fluss direkt auf „… in unserer Growth Formula:“ (Endzustand).
+   Ab 1100 px mit aktiver Szene: Split mit Sticky-Formel links; das Skript richtet die Formel mittig auf die Zeile aus. */
 @media (max-width: 1099.98px) {
   .paisa__formel { max-width: 720px; width: 100%; margin: 0 auto; }
 }
@@ -817,6 +879,7 @@ main { position: relative; }
   .paisa__step:first-child { padding-top: 4vh; }
   .paisa__step:last-child { padding-bottom: 22vh; }
   .formel--szene { position: sticky; top: calc(50vh - var(--formel-h, 300px) / 2); padding: 32px 28px; }
+  /* Ohne aktive Szene (kein JS, reduzierte Bewegung) auch ab 1100 px gestapelt */
   html:not(.formel-szene) .paisa__grid { grid-template-columns: minmax(0, 1fr); gap: 28px; }
   html:not(.formel-szene) .paisa__formel { grid-column: auto; grid-row: auto; align-self: auto; max-width: 720px; width: 100%; margin: 0 auto; }
   html:not(.formel-szene) .paisa__steps { grid-column: auto; grid-row: auto; gap: 72px; max-width: 760px; width: 100%; margin: 0 auto; }
@@ -824,6 +887,7 @@ main { position: relative; }
   html:not(.formel-szene) .formel--szene { position: static; }
 }
 
+/* Gruppenfoto im Seitenkopf („Wer wir sind“) und Daniels Foto in den CTA-Sektionen (Laurenz, 06.12.2026) */
 .cards--4 .card p:not(.card__label) { margin: 0 0 16px; }
 .cards--4 .card p:last-child { margin-bottom: 0; }
 .way-visual { grid-column: 1 / -1; margin: 12px 0 0; display: grid; gap: 16px; }
@@ -872,6 +936,12 @@ main { position: relative; }
   .cta-person__photo { margin: 0; max-width: none; }
 }
 
+/* =====================================================================
+   Venn-Einstieg (Startseite, Lösungs-Abschnitt): zwei Kreise, gewebte Schnittmenge.
+   Mobil gestapelt (vertikale Überlappung), ab 640 px nebeneinander. Text liegt nur im
+   nicht überlappenden Teil jedes Kreises, nie auf dem Gewebe. Endzustand steht im CSS;
+   das Skript setzt nur transform, opacity und stroke-dashoffset.
+   ===================================================================== */
 .venn { --d: 300px; --o: calc(var(--d) * 0.28); display: flex; justify-content: center; margin: calc(var(--d) * 0.14 + 40px) 0 calc(var(--d) * 0.14 + 16px); }   /* mobil: Platz für den gegenläufigen Weg der Kreise */
 .venn__buehne { position: relative; width: var(--d); height: calc(2 * var(--d) - var(--o)); flex: none; }
 .venn__kreis {
@@ -914,6 +984,7 @@ main { position: relative; }
   .venn__kreis, .venn__pfeil { transition: none; }
 }
 
+/* Städte-Diashow (wirkung.html): Fotos wechseln alle 3 s, Stadtname oben rechts */
 .stadtshow { max-width: 1100px; margin: 32px auto 0; }
 .stadtshow__stage { position: relative; aspect-ratio: 3 / 2; overflow: hidden; background: var(--surface); }
 .stadtshow__slide { position: absolute; inset: 0; opacity: 0; visibility: hidden; transition: opacity 0.9s ease, visibility 0s linear 0.9s; }
@@ -930,6 +1001,8 @@ main { position: relative; }
 }
 
 
+/* Kunden auf wirkung.html: zwei gegenläufige Laufbänder wie auf der Startseite.
+   Oben Logos mit Projekt nach links, darunter Stimmen nach rechts. Ein Knopf hält beide an. */
 .marquee--kunden { margin-top: clamp(28px, 4vw, 44px); padding: 0 clamp(16px, 3vw, 32px); align-items: center; }
 .marquee__stack { flex: 1; min-width: 0; display: grid; gap: clamp(28px, 4vw, 44px); }
 .marquee--kunden .marquee__track { animation-duration: 70s; }
@@ -952,34 +1025,135 @@ main { position: relative; }
   .marquee__stack .marquee__track { animation: none; width: auto; }
 }
 
+/* Stationen-Laufband im Team-Abschnitt der Startseite (BMW, Deloitte, Amazon): ruhiger als das Kunden-Laufband. */
 .marquee--stationen { margin: 6px 0 28px; width: 100%; contain: inline-size; } /* contain: sonst dehnt die Logoreihe die Grid-Spalte auf ihre volle Länge */
 .marquee--stationen .marquee__track { animation-duration: 36s; }
 @media (prefers-reduced-motion: reduce) {
   .marquee--stationen .marquee__list li[aria-hidden="true"] { display: none; }
 }
 
+/* Fallkarten mit Bild (wirkung.html): Foto randlos oben in der Karte, Nachweis klein darunter */
 .case__bild { margin: calc(-1 * clamp(24px, 3.4vw, 36px)) calc(-1 * clamp(24px, 3.4vw, 36px)) 20px; }
 .case__bild img { display: block; width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; border-radius: var(--radius) var(--radius) 0 0; }
 .case__bild figcaption { padding: 8px clamp(24px, 3.4vw, 36px) 0; font-size: 0.75rem; line-height: 1.4; color: var(--text-3); }
 .case__bild figcaption a { color: inherit; }
 
-.hero-faden { position: absolute; left: 0; top: 0; width: 100%; height: 100%; pointer-events: none; z-index: 0; overflow: hidden; }
+/* =====================================================================
+   Hero-Fäden (Startseite, Skript: assets/hero.js) – Prototyp A „Impulswelle“
+   Ein Canvas über die volle Breite des Hero, hinter dem Text (z-index 0, Text-Wrap darüber). Feines Fadenfeld in Sand
+   und Off-white, eine gescrubbte Welle läuft von links nach rechts, danach bündelt sich das Feld auf der Doppellinie.
+   Im Textbereich nimmt das Skript dem Feld per Maske den größten Teil der Deckkraft. Größe setzt das Skript (devicePixelRatio).
+   Ohne JS und bei reduzierter Bewegung gibt es kein Canvas: Es stehen die zwei ruhigen Linien (Endbild).
+   ===================================================================== */
+.hero-faden__feld { position: absolute; left: 0; top: 0; pointer-events: none; z-index: 0; }
 .hero-faden-an .hero--solo > .wrap { position: relative; z-index: 1; }
+/* Bildmotive in Karten (wer-wir-sind, karriere): kleine Strichgrafik wie auf den Bereichsseiten.
+   Endzustand steht hier, karten.js führt nur am Scroll dorthin. */
+.motiv { display: block; width: 120px; height: 72px; margin: 0 0 22px; overflow: visible; }
+.motiv rect, .motiv line, .motiv circle, .motiv path, .motiv polyline { fill: none; stroke: var(--line-strong); stroke-width: 1.2; vector-effect: non-scaling-stroke; }
+.motiv .m-sand { stroke: var(--sand); }
+.motiv .m-fill { fill: var(--sand); stroke: none; }
+.motiv .m-dash { stroke-dasharray: 3 4; }
+.motiv .m-draw { stroke-dasharray: 1; stroke-dashoffset: 0; }
+.case__bild { overflow: hidden; border-radius: var(--radius) var(--radius) 0 0; }
+.case__bild img { will-change: transform; }
+
+/* =====================================================================
+   Imagefilm im Hero (Startseite, 07.12.2026): sichtbarer 16:9-Rahmen neben der Headline (ab 1100 px),
+   darunter unter der Handlungszeile. Bis zum Dreh die Stimmungsvorschau. Start nur per Klick, kein Autoplay.
+   ===================================================================== */
+.hero__film { position: relative; z-index: 1; margin: clamp(36px, 6vw, 56px) 0 0; background: var(--ground); }
+.hero__video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; background: var(--film); object-fit: cover; border-radius: var(--radius); }
+.hero__film figcaption { margin-top: 10px; font-size: var(--fs-small, .875rem); color: var(--text-2); }
+.hero--solo { overflow-x: clip; }
+@media (min-width: 1100px) {
+  .hero--solo > .wrap { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); column-gap: clamp(40px, 4vw, 64px); align-items: center; }
+  .hero--solo > .wrap > :not(.hero__film) { grid-column: 1; }
+  .hero--solo .hero__film { grid-column: 2; grid-row: 1 / span 3; margin: 0; }
+  .hero--solo h1 { font-size: clamp(2.7rem, 3.9vw, 4.2rem); max-width: none; margin-bottom: clamp(28px, 3vw, 44px); }
+  .hero--solo .hero__row { grid-template-columns: minmax(0, 1fr); align-items: start; gap: 24px; }
+}
+/* Trust Equation als Bruch (Startseite, 07.12.2026): Zähler über Sandstrich, Nenner darunter.
+   Schmal bricht der Zähler um, „Vertrauen =“ steht dann darüber. */
+.quoteband .bruchformel strong { display: block; margin-bottom: 10px; }
+.bruchformel__gl { display: inline-flex; flex-wrap: wrap; align-items: center; justify-content: center; column-gap: .45em; row-gap: 6px; }
+.bruchformel__ist { color: var(--text-2); }
+.bruch { display: inline-grid; justify-items: center; text-align: center; }
+.bruch__oben { padding: 0 .3em .18em; border-bottom: 1.5px solid var(--sand); text-wrap: balance; }
+.bruch__unten { padding: .18em .3em 0; }
+
+/* Überschriften nicht zusammenpressen (Laurenz, 07.12.2026): zentrierte Abschnittsüberschriften dürfen
+   bis 1080 px breit laufen, damit sie auf dem Desktop in zwei statt drei Zeilen stehen. Unterzeilen und
+   Listen behalten ihre eigene Lesebreite (.lead 52ch, .measure). */
+.statement, .statement--narrow { max-width: 1080px; }
+.statement h2, .statement h1 { text-wrap: balance; }
+.statement > p:not(.kicker):not(.lead) { max-width: 62ch; margin-left: auto; margin-right: auto; }
+.stories-h, .statement h2.stories-h, .statement h3.stories-h { max-width: 40ch; }
+
+@media print { .hero__film { display: none; } }
+
+/* „mit PS auf die Straße.“ schießt beim Laden von links ein wie ein Rennwagen und bremst an seiner Stelle (Laurenz, 07.12.2026).
+   Einmalig beim Laden, nur transform, opacity und filter. Gegenläufig: Der Wagen fährt nach rechts, beim Bremsen
+   kippt er kurz zurück (skew gegen die Fahrtrichtung). Ohne JS und bei reduzierter Bewegung steht das Wort still. */
+@keyframes strasse-schuss {
+  0%   { transform: translateX(-115vw) skewX(-22deg); filter: blur(10px); opacity: 0; }
+  12%  { opacity: 1; }
+  62%  { transform: translateX(1.6%) skewX(-6deg); filter: blur(0); }
+  78%  { transform: translateX(-0.6%) skewX(5deg); }
+  90%  { transform: translateX(0.2%) skewX(-1.5deg); }
+  100% { transform: none; filter: none; opacity: 1; }
+}
+.js .hero--solo h1 .h1-schuss { display: inline-block; animation: strasse-schuss 1.15s cubic-bezier(.16, .84, .22, 1) .35s both;
+  transform-origin: 50% 85%; will-change: transform; }
+@media (prefers-reduced-motion: reduce) { .js .hero--solo h1 .h1-schuss { animation: none; } }
+
+/* =====================================================================
+   Fäden im Footer aller Seiten (Higgsfield-Bildfolge, Skript: Ende von site.js; 07.12.2026)
+   Ein Band über den Footer-Links. Beim Scrollen ans Seitenende läuft die Welle von links nach rechts durch.
+   Die Ebene trägt den Petrol-Grund (isoliert), Bild und Canvas legen sich per screen darauf: Schwarz verschwindet.
+   Ohne JS und bei reduzierter Bewegung steht das Standbild.
+   ===================================================================== */
+.footer-faeden { position: relative; height: clamp(120px, 18vw, 240px); margin: -40px 0 28px; overflow: hidden;
+  background: var(--ground); isolation: isolate; pointer-events: none;
+  -webkit-mask-image: linear-gradient(to right, transparent 0, #000 8%, #000 92%, transparent 100%);
+          mask-image: linear-gradient(to right, transparent 0, #000 8%, #000 92%, transparent 100%); }
+.footer-faeden picture, .footer-faeden img, .footer-faeden canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.footer-faeden img, .footer-faeden canvas { object-fit: cover; object-position: 50% 55%; mix-blend-mode: screen; opacity: .7; }
+.footer-faeden.is-seq picture { visibility: hidden; }
+@media print { .footer-faeden { display: none; } }
+
+@media print { .hero-faden__feld { display: none; } }
+
+/* Fassung 1 (assets/hero-v1.js, Knoten → Gewebe, SVG): nur noch zum Vergleich, wirkt nur, wenn hero-v1.js eingebunden ist. */
+.hero-faden { position: absolute; left: 0; top: 0; width: 100%; height: 100%; pointer-events: none; z-index: 0; overflow: hidden; }
 .hero-faden path { fill: none; stroke-linecap: round; stroke-linejoin: round; }
 .hero-faden .hero-faden__s { stroke: var(--sand); stroke-width: 1.5; }
 .hero-faden .hero-faden__w { stroke: var(--kultur-line); stroke-width: 1; }
 .hero-faden .hero-faden__halo { stroke: var(--ground); stroke-width: 5; stroke-linecap: butt; }
 .hero-faden .hero-faden__halo--luecke { stroke-width: 13; }
-@media (max-width: 639.98px) and (prefers-reduced-motion: no-preference) and (scripting: enabled) {
-  .hero--solo h1 { margin-bottom: 128px; }
-}
+@media (max-width: 639.98px) { .hero-faden-v1 .hero--solo h1 { margin-bottom: 128px; } }
 @media print { .hero-faden { display: none; } }
+
+
+/* ===== Bilder in Inhaltsabschnitten (Buch, Keynote, Workshop) — 08.12.2026 ===== */
+.buch { display: grid; gap: 24px; align-content: start; }
+.buch__cover { margin: 0; max-width: 260px; }
+.buch__cover img { width: 100%; height: auto; display: block; border-radius: 2px; box-shadow: 0 1px 0 var(--line-strong); }
+.bild-quer { margin: 0; }
+.bild-quer img { width: 100%; height: auto; display: block; aspect-ratio: 3 / 2; object-fit: cover; border-radius: 2px; }
+.keynote-zeile { align-items: center; }
+.bild-band { margin: 0 0 clamp(28px, 4vw, 44px); }
+.bild-band img { width: 100%; height: auto; display: block; aspect-ratio: 21 / 9; object-fit: cover; object-position: 50% 45%; border-radius: 2px; }
+@media (max-width: 699px) { .bild-band img { aspect-ratio: 3 / 2; } }
+#keynote-h ~ .bild-quer { margin-top: 28px; }
 
 @media print {
   .site-header, .marquee__toggle, .skip-link, .linien { display: none; }
   .marquee__track { animation: none; }
 }
 
+/* Stimmen-Laufband: Kundenstimmen als horizontales Laufband unter dem Seitenkopf.
+   Nutzt .marquee (Anhalten per Knopf, Hover, Fokus; reduzierte Bewegung = statisch umbrechend). */
 .stimmen { padding: clamp(28px, 4vw, 44px) 0; border-bottom: 1px solid var(--line); }
 .marquee--stimmen .marquee__track { animation-duration: 90s; }
 .marquee--stimmen .marquee__list { align-items: stretch; }
@@ -992,5 +1166,25 @@ main { position: relative; }
   .marquee--stimmen .marquee__list { gap: 24px 0; }
 }
 
+/* Zahlenband im Fineline-Fall zählt beim Scrollen hoch (site.js): feste Ziffernbreite gegen Springen. */
 .numband__num { font-variant-numeric: tabular-nums; }
 .numband__num .stat__zaehler { white-space: nowrap; }
+
+/* Pain-Blöcke leicht rot (Laurenz 07.12.2026): Schmerz farblich vom übrigen Kartenton absetzen, ohne Alarmfarbe.
+   Ton aus Petrol-Fläche mit Ziegelrot gemischt, linke Kante als Signal. Kontrast nachgemessen (siehe COPY-UNTERSEITEN.md). */
+.pain { background: color-mix(in srgb, var(--surface) 84%, #B4473C); box-shadow: inset 2px 0 0 rgba(214, 104, 90, 0.75); }
+
+/* ---------- Untermenü „Was wir machen“ (Laurenz 08.12.2026, Vorgabe NAV B6/B7/B11) ---------- */
+.nav-main .has-sub { position: relative; }
+.nav-main .nav-sub {
+  position: absolute; left: 0; top: 100%; z-index: 30;
+  display: none; flex-direction: column; gap: 0; min-width: 260px;
+  background: var(--surface-2); border: 1px solid var(--line);
+  box-shadow: 0 18px 48px rgba(0, 0, 0, 0.45); padding: 8px;
+}
+.nav-main .has-sub:hover > .nav-sub,
+.nav-main .has-sub:focus-within > .nav-sub { display: flex; }
+.nav-main .nav-sub a { display: flex; width: 100%; padding: 0 14px; color: var(--text); }
+.nav-main .nav-sub a:hover { background: var(--surface); color: var(--sand); }
+.menu__panel li.sub a { padding-left: 30px; font-weight: 400; color: var(--text-2); }
+.menu__panel li.sub a:hover { color: var(--sand); }

@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
- 
+
 <title>Wer wir sind: Team und Haltung – co:nufactur</title>
 <meta name="description" content="Daniel B. Werner und Team: Wir finden Ihren Weg zu Wachstum und setzen ihn mit Ihrer Organisation um. Strategie und Change aus einer Hand.">
 <link rel="canonical" href="https://conufactur.com/wer-wir-sind">
@@ -102,7 +102,7 @@
       "@type": "Person",
       "@id": "https://conufactur.com/team/anna-muecklich#person",
       "name": "Anna Mücklich",
-      "jobTitle": "Managerin & Competency Lead Transformation & Change",
+      "jobTitle": "Managerin & Competency Lead Change & Transformation",
       "description": "Senior Consultant und Trainerin aus der Start-up-Beratung. Als systemischer Coach und Agile Coach begleitet sie Change-Projekte, Führungs- und Teamaufstellungen.",
       "email": "am@conufactur.com",
       "url": "https://conufactur.com/team/anna-muecklich",
@@ -206,25 +206,34 @@
   ]
 }
 </script>
- 
+
 <meta name="theme-color" content="#0A1716">
-<meta name="robots" content="noindex">
+<meta name="robots" content="noindex, nofollow">
 <link rel="preload" href="assets/fonts/space-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/fraunces-latin-standard-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/site.css">
-<link rel="icon" href="data:,"> 
+<link rel="icon" href="data:,">
 <script src="assets/site.js" defer></script>
+<script src="vendor/gsap.min.js" defer></script>
+<script src="vendor/ScrollTrigger.min.js" defer></script>
+<script src="assets/karten.js" defer></script>
   <script src="assets/logo-web.js" defer></script>
 </head>
 <body>
- 
+
 <a class="skip-link" href="#inhalt">Zum Inhalt springen</a>
 <header class="site-header">
   <div class="wrap site-header__bar">
     <a class="logo" href="index.html" translate="no" aria-label="co:nufactur – zur Startseite">co:nufactur</a>
     <nav class="nav-main" aria-label="Hauptnavigation">
       <ul>
-          <li><a href="was-wir-machen.html">Was wir machen</a></li>
+          <li class="has-sub"><a href="was-wir-machen.html">Was wir machen</a>
+            <ul class="nav-sub">
+              <li><a href="business-strategy.html">Business Strategy</a></li>
+              <li><a href="change-transformation.html">Change &amp; Transformation</a></li>
+              <li><a href="ways-of-working.html">Ways of Working</a></li>
+            </ul>
+          </li>
           <li><a href="wer-wir-sind.html" aria-current="page">Wer wir sind</a></li>
           <li><a href="wirkung.html">Wirkung</a></li>
       </ul>
@@ -236,6 +245,9 @@
         <nav class="menu__panel" aria-label="Menü">
           <ul>
               <li><a href="was-wir-machen.html">Was wir machen</a></li>
+              <li class="sub"><a href="business-strategy.html">Business Strategy</a></li>
+              <li class="sub"><a href="change-transformation.html">Change &amp; Transformation</a></li>
+              <li class="sub"><a href="ways-of-working.html">Ways of Working</a></li>
               <li><a href="wer-wir-sind.html" aria-current="page">Wer wir sind</a></li>
               <li><a href="wirkung.html">Wirkung</a></li>
               <li><a href="impulse.html">Impulse</a></li>
@@ -250,7 +262,7 @@
 </header>
 <main id="inhalt">
 
- 
+
 <section class="page-hero" aria-labelledby="h1">
   <div class="wrap">
     <div class="page-hero__grid">
@@ -263,7 +275,7 @@
     </div>
     <ul class="facts" style="margin-top: 36px;">
       <li><span class="stat__num">2017</span><span class="stat__label">gegründet als GmbH in München</span></li>
-      <li><span class="stat__num">4</span><span class="stat__label">Kompetenzfelder: Business Strategy, Transformation &amp; Change, AI-driven Organization, Lead yourself &amp; others</span></li>
+      <li><span class="stat__num">4</span><span class="stat__label">Kompetenzfelder: Business Strategy, Change &amp; Transformation, AI-driven Organization, Lead yourself &amp; others</span></li>
       <li><span class="stat__num">15</span><span class="stat__label">Städte, in denen wir gearbeitet haben </span></li>
       <li><span class="stat__num">2022</span><span class="stat__label">Fachbuch bei Springer Gabler, geschrieben im Team</span></li>
     </ul>
@@ -276,11 +288,13 @@
       <div class="reveal"><img class="photo photo--portrait" src="assets/team/daniel-gross.jpg" width="800" height="1000" loading="lazy" decoding="async" alt="Daniel B. Werner steht mit verschränkten Armen vor einem Fenster und lächelt."></div>
       <div class="prose reveal">
         <p class="kicker">Woher wir kommen</p>
-        <h2 id="anfang-h">Warum Daniel B. Werner große Beratungen mit dem <em>BMW-Händler</em> vergleicht</h2>
-        <p class="lead">… und was die Werkstatt um die Ecke besser macht.</p>
-        <p>Daniel B. Werner kennt beide Seiten des Tisches: Rund vier Jahre hat er bei Deloitte beraten, danach bei Amazon ein Team von über 50 Menschen geführt.</p>
-        <p>Große Beratungshäuser erinnern ihn an den BMW-Händler: guter Kaffee, aber dort kennt Sie keiner. Bei Amazon war es umgekehrt: kein guter Kaffee, aber binnen eines Tages saß man zusammen und löste das Problem.</p>
-        <p>Deshalb ist <span translate="no">co:nufactur</span> die Werkstatt um die Ecke: Man kennt Sie, und es geht so schnell wie bei Amazon.</p>
+        <h2 id="anfang-h">Die Beratung, die Daniel B. Werner sich selbst <em>gewünscht</em> hätte</h2>
+        <p class="lead">… nach Jahren auf beiden Seiten des Tisches.</p>
+        <p>Rund vier Jahre hat Daniel B. Werner bei Deloitte beraten, danach bei Amazon ein Team von über 50 Menschen geführt.</p>
+        <p>Dabei hat er beides schätzen gelernt: die Gründlichkeit großer Häuser und das Tempo, wenn man sich noch am selben Tag zusammensetzt und das Problem löst.</p>
+        <p><span translate="no">co:nufactur</span> verbindet das: wie die Werkstatt um die Ecke, die Sie kennt, und so schnell wie bei Amazon.</p>
+        
+
       </div>
     </div>
   </div>
@@ -306,10 +320,10 @@
       <p>Wer bleiben soll, braucht Vertrauen. Woraus es entsteht, beschreibt die Trust Equation von David Maister, und an ihr messen wir uns.</p>
     </div>
     <div class="cards--4 reveal" style="margin-top: 32px;">
-      <div class="card card--accent"><p class="card__label">Glaubwürdigkeit</p><p>Wir haben bei Deloitte beraten.</p><p>Bei BMW und Amazon haben wir selbst Produkte und Teams verantwortet.</p></div>
-      <div class="card card--accent"><p class="card__label">Verlässlichkeit</p><p>Termine und Deadlines, die wir zusagen, halten wir.</p><p>Kunden erleben uns dadurch als doppelt so schnell wie erwartet.  </p></div>
-      <div class="card card--accent"><p class="card__label">Nähe</p><p>Das ist der größte Vorteil unseres kleinen Teams.</p><p>Wir arbeiten mit Ihrem Vorstand genauso eng wie mit den Teams, die umsetzen.</p></div>
-      <div class="card card--accent"><p class="card__label">Wenig Eigeninteresse</p><p>Wir rechnen nach Aufwand ab.</p><p>Ein kleinerer Auftrag, der Ihnen mehr bringt, ist uns lieber als ein großer.</p></div>
+      <div class="card card--accent"><svg class="motiv motiv--stationen" viewBox="0 0 120 72" aria-hidden="true" focusable="false"><line class="motiv__weg m-draw m-sand" pathLength="1" x1="24" y1="36" x2="96" y2="36"/><rect class="motiv__station" x="4" y="26" width="20" height="20"/><rect class="motiv__station" x="50" y="26" width="20" height="20"/><rect class="motiv__station m-sand" x="96" y="26" width="20" height="20"/></svg><p class="card__label">Glaubwürdigkeit</p><p>Wir haben bei Deloitte beraten.</p><p>Bei BMW und Amazon haben wir selbst Produkte und Teams verantwortet.</p></div>
+      <div class="card card--accent"><svg class="motiv motiv--frist" viewBox="0 0 120 72" aria-hidden="true" focusable="false"><line x1="4" y1="52" x2="116" y2="52"/><line x1="26" y1="48" x2="26" y2="56"/><line x1="48" y1="48" x2="48" y2="56"/><line x1="70" y1="48" x2="70" y2="56"/><rect class="motiv__fortschritt m-fill" x="4" y="30" width="92" height="8"/><line class="motiv__frist m-sand" x1="96" y1="16" x2="96" y2="60"/></svg><p class="card__label">Verlässlichkeit</p><p>Termine und Deadlines, die wir zusagen, halten wir.</p><p>Kunden erleben uns dadurch als doppelt so schnell wie erwartet.</p></div>
+      <div class="card card--accent"><svg class="motiv motiv--naehe" viewBox="0 0 120 72" aria-hidden="true" focusable="false"><circle class="motiv__oben" cx="60" cy="10" r="6"/><circle class="motiv__unten" cx="28" cy="62" r="6"/><circle class="motiv__unten" cx="60" cy="62" r="6"/><circle class="motiv__unten" cx="92" cy="62" r="6"/><circle class="motiv__wir m-fill" cx="60" cy="36" r="7"/></svg><p class="card__label">Nähe</p><p>Das ist der größte Vorteil unseres kleinen Teams.</p><p>Wir arbeiten mit Ihrem Vorstand genauso eng wie mit den Teams, die umsetzen.</p></div>
+      <div class="card card--accent"><svg class="motiv motiv--eigen" viewBox="0 0 120 72" aria-hidden="true" focusable="false"><rect class="motiv__auftrag" x="4" y="40" width="64" height="24"/><rect class="motiv__nutzen m-fill" x="88" y="10" width="20" height="54"/></svg><p class="card__label">Wenig Eigeninteresse</p><p>Wir rechnen nach Aufwand ab.</p><p>Ein kleinerer Auftrag, der Ihnen mehr bringt, ist uns lieber als ein großer.</p></div>
     </div>
   </div>
 </section>
@@ -319,7 +333,7 @@
     <div class="statement statement--narrow reveal">
       <p class="kicker">Die Menschen</p>
       <h2 id="menschen-h">Wer Ihre Strategie mit Ihnen <em>umsetzt.</em></h2>
-      <p>Strategie und Change brauchen unterschiedliche Menschen: Bei uns arbeiten Beraterinnen und Berater, Trainer, Coaches und Psychologen auf denselben Projekten. Und es sind dieselben, die Sie im ersten Gespräch kennenlernen. </p>
+      <p>Strategie und Change brauchen unterschiedliche Menschen: Bei uns arbeiten Beraterinnen und Berater, Trainer, Coaches und Psychologen auf denselben Projekten. Und es sind dieselben, die Sie im ersten Gespräch kennenlernen.</p>
     </div>
     <ul class="team-grid team-grid--center">
       <li class="member reveal">
@@ -333,7 +347,7 @@
       <li class="member reveal">
         <img src="assets/team/anna.jpg" width="560" height="700" loading="lazy" decoding="async" alt="Anna Mücklich im Porträt">
         <h3>Anna Mücklich</h3>
-        <p class="member__role">Managerin &amp; Competency Lead · Transformation &amp; Change</p>
+        <p class="member__role">Managerin &amp; Competency Lead · Change &amp; Transformation</p>
         <p>Senior Consultant und Trainerin aus der Start-up-Beratung. Als systemischer Coach und Agile Coach begleitet sie Change-Projekte, Führungs- und Teamaufstellungen.</p>
         <p class="member__mail"><a href="mailto:am@conufactur.com">am@conufactur.com</a></p>
         
@@ -379,7 +393,7 @@
         
       </li>
     </ul>
- 
+    
   </div>
 </section>
 
@@ -424,6 +438,6 @@
     </ul>
   </div>
 </footer>
- 
+
 </body>
 </html>

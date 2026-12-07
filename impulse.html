@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
- 
+
 <title>Impulse: Werkzeuge, Artikel und Buch – co:nufactur</title>
 <meta name="description" content="Werkzeuge, Artikel, Buch und Keynotes von co:nufactur zu Wachstum und Change.">
 <link rel="canonical" href="https://conufactur.com/impulse">
@@ -118,25 +118,34 @@
   ]
 }
 </script>
- 
+
 <meta name="theme-color" content="#0A1716">
-<meta name="robots" content="noindex">
+<meta name="robots" content="noindex, nofollow">
 <link rel="preload" href="assets/fonts/space-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/fraunces-latin-standard-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/site.css">
-<link rel="icon" href="data:,"> 
+<link rel="icon" href="data:,">
 <script src="assets/site.js" defer></script>
+<script src="vendor/gsap.min.js" defer></script>
+<script src="vendor/ScrollTrigger.min.js" defer></script>
+<script src="assets/karten.js" defer></script>
   <script src="assets/logo-web.js" defer></script>
 </head>
 <body>
- 
+
 <a class="skip-link" href="#inhalt">Zum Inhalt springen</a>
 <header class="site-header">
   <div class="wrap site-header__bar">
     <a class="logo" href="index.html" translate="no" aria-label="co:nufactur – zur Startseite">co:nufactur</a>
     <nav class="nav-main" aria-label="Hauptnavigation">
       <ul>
-          <li><a href="was-wir-machen.html">Was wir machen</a></li>
+          <li class="has-sub"><a href="was-wir-machen.html">Was wir machen</a>
+            <ul class="nav-sub">
+              <li><a href="business-strategy.html">Business Strategy</a></li>
+              <li><a href="change-transformation.html">Change &amp; Transformation</a></li>
+              <li><a href="ways-of-working.html">Ways of Working</a></li>
+            </ul>
+          </li>
           <li><a href="wer-wir-sind.html">Wer wir sind</a></li>
           <li><a href="wirkung.html">Wirkung</a></li>
       </ul>
@@ -148,6 +157,9 @@
         <nav class="menu__panel" aria-label="Menü">
           <ul>
               <li><a href="was-wir-machen.html">Was wir machen</a></li>
+              <li class="sub"><a href="business-strategy.html">Business Strategy</a></li>
+              <li class="sub"><a href="change-transformation.html">Change &amp; Transformation</a></li>
+              <li class="sub"><a href="ways-of-working.html">Ways of Working</a></li>
               <li><a href="wer-wir-sind.html">Wer wir sind</a></li>
               <li><a href="wirkung.html">Wirkung</a></li>
               <li><a href="impulse.html" aria-current="page">Impulse</a></li>
@@ -180,18 +192,21 @@
     <h2 id="werkzeuge-h" class="reveal">Werkzeuge zum <em>Selbstprüfen</em></h2>
     <div class="cards cards--3" style="margin-top: 24px;">
       <article class="card reveal">
+        <svg class="motiv motiv--gen motiv--fivesets" viewBox="0 0 120 72" aria-hidden="true" focusable="false"><rect class="m-grow-y" x="6" y="36" width="14" height="30"/><rect class="m-grow-y" x="30" y="22" width="14" height="44"/><rect class="m-grow-y" x="54" y="44" width="14" height="22"/><rect class="m-grow-y" x="78" y="28" width="14" height="38"/><rect class="m-grow-y" x="102" y="16" width="14" height="50"/><line class="m-sand m-in-down" x1="4" y1="26" x2="22" y2="26"/><line class="m-sand m-in-down" x1="28" y1="12" x2="46" y2="12"/><line class="m-sand m-in-down" x1="52" y1="34" x2="70" y2="34"/><line class="m-sand m-in-down" x1="76" y1="18" x2="94" y2="18"/><line class="m-sand m-in-down" x1="100" y1="6" x2="118" y2="6"/></svg>
         <p class="card__label">Five Sets of Success</p>
         <h3>Wo Ihre Organisation heute steht</h3>
         <p>Bewerten Sie Goalset, Mindset, Skillset, Ruleset und Toolset auf einer Skala von 1 bis 10, heute und für morgen. Sie sehen, welcher Baustein Ihre Initiativen bremst.</p>
         <p class="card__foot"><a class="textlink" href="was-wir-machen.html#machbarkeit">So nutzen wir die Methode <svg class="btn__arrow" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4 10h11M11 5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></p>
       </article>
       <article class="card reveal">
+        <svg class="motiv motiv--gen motiv--formel" viewBox="0 0 120 72" aria-hidden="true" focusable="false"><rect class="m-in-down" x="6" y="6" width="44" height="14"/><rect class="m-in-down" x="6" y="24" width="44" height="14"/><rect class="m-in-down" x="6" y="42" width="44" height="14"/><line x1="54" y1="36" x2="66" y2="36"/><line x1="60" y1="30" x2="60" y2="42"/><rect class="m-sand m-in-up" x="70" y="15" width="44" height="14"/><rect class="m-sand m-in-up" x="70" y="33" width="44" height="14"/></svg>
         <p class="card__label">Growth Formula</p>
         <h3>Was Ihr Wachstum trägt</h3>
         <p>Geschäftsmodell, Organisationsstruktur und Kundenzentrierung auf der einen Seite, Fähigkeiten und Haltung auf der anderen.</p>
         <p class="card__foot"><a class="textlink" href="index.html#problem-h">Die Formel auf der Startseite <svg class="btn__arrow" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4 10h11M11 5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></p>
       </article>
       <article class="card reveal">
+        <svg class="motiv motiv--gen motiv--bruch" viewBox="0 0 120 72" aria-hidden="true" focusable="false"><rect class="m-in-down" x="6" y="8" width="32" height="16"/><rect class="m-in-down" x="44" y="8" width="32" height="16"/><rect class="m-in-down" x="82" y="8" width="32" height="16"/><line class="m-sand m-grow-x" x1="4" y1="36" x2="116" y2="36"/><rect class="m-in-up" x="44" y="48" width="32" height="16"/></svg>
         <p class="card__label">Trust Equation</p>
         <h3>Woran Sie eine gute Beratung erkennen</h3>
         <p>Vertrauen = (Glaubwürdigkeit + Verlässlichkeit + Nähe) ÷ Eigeninteresse. Nach David Maister.</p>
@@ -209,8 +224,10 @@
       <p class="lead">Ein Praxisleitfaden für Geschäftsführer:innen, in 20 Kapiteln entlang der Wachstumsgleichung.</p>
       <p>Daniel B. Werner, Olof von Lindequist, Anja Sinz, Raphael Herkommer und Helen Kuhnle. Springer Gabler, 2022. ISBN 978-3-658-38361-9.</p>
     </div>
-    <div class="reveal">
+    <div class="buch reveal">
+      <figure class="buch__cover"><img src="assets/buch/nachhaltiges-wachstum.jpg" width="827" height="1173" loading="lazy" decoding="async" alt="Buchcover „Nachhaltiges Wachstum im Mittelstand. Ein Praxisleitfaden für Geschäftsführer:innen“ von Daniel B. Werner, Olof von Lindequist, Anja Sinz, Raphael Herkommer und Helen Kuhnle, Springer Gabler."></figure>
       <p>Das Buch erklärt die Wachstumsgleichung, die auch hinter unserer Arbeit steht: Strategie und Kultur zusammen.</p>
+      
     </div>
   </div>
 </section>
@@ -220,21 +237,25 @@
     <div class="measure reveal">
       <h2 id="artikel-h">Artikel</h2>
       <p>Aus unserem Blog.</p>
- 
+      
     </div>
     <div class="cards cards--3" style="margin-top: 24px;">
-      <article class="card reveal"><p class="card__label">Lead yourself &amp; others</p><h3>Leadership Excellence: Die Bedeutung von Selbstführung im täglichen Führungsleben</h3><p class="muted">Marina Grewe</p><p class="card__foot"><a class="textlink" href="https://conufactur.com/post/fuhrung-ohne-gute-selbstfuhrung" rel="noopener" aria-label="Artikel lesen: Leadership Excellence: Die Bedeutung von Selbstführung im täglichen Führungsleben">Artikel lesen <svg class="btn__arrow" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4 10h11M11 5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></p></article>
-      <article class="card reveal"><p class="card__label">Leadership</p><h3>Werde ein Trust-centric Leader</h3><p class="muted">Daniel B. Werner</p><p class="card__foot"><a class="textlink" href="https://conufactur.com/post/become-a-trust-centric-leader" rel="noopener" aria-label="Artikel lesen: Werde ein Trust-centric Leader">Artikel lesen <svg class="btn__arrow" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4 10h11M11 5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></p></article>
-      <article class="card reveal"><p class="card__label">Recruiting</p><h3>Bar Raising: Die Kunst der Qualitätssteigerung im Einstellungsprozess</h3><p class="muted">co:nufactur</p><p class="card__foot"><a class="textlink" href="https://conufactur.com/post/bar-raising" rel="noopener" aria-label="Artikel lesen: Bar Raising: Die Kunst der Qualitätssteigerung im Einstellungsprozess">Artikel lesen <svg class="btn__arrow" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4 10h11M11 5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></p></article>
+      <article class="card reveal"><svg class="motiv motiv--gen motiv--selbst" viewBox="0 0 120 72" aria-hidden="true" focusable="false"><circle class="m-fill m-pop" cx="26" cy="36" r="9"/><line class="m-draw" pathLength="1" x1="38" y1="36" x2="96" y2="36"/><circle class="m-slide-r" cx="62" cy="36" r="6"/><circle class="m-slide-r" cx="82" cy="36" r="6"/><circle class="m-slide-r" cx="104" cy="36" r="6"/></svg><p class="card__label">Lead yourself &amp; others</p><h3>Leadership Excellence: Die Bedeutung von Selbstführung im täglichen Führungsleben</h3><p class="muted">Marina Grewe</p><p class="card__foot"><a class="textlink" href="https://conufactur.com/post/fuhrung-ohne-gute-selbstfuhrung" rel="noopener" aria-label="Artikel lesen: Leadership Excellence: Die Bedeutung von Selbstführung im täglichen Führungsleben">Artikel lesen <svg class="btn__arrow" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4 10h11M11 5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></p></article>
+      <article class="card reveal"><svg class="motiv motiv--gen motiv--trust" viewBox="0 0 120 72" aria-hidden="true" focusable="false"><line class="m-draw" pathLength="1" x1="60" y1="36" x2="16" y2="12"/><line class="m-draw" pathLength="1" x1="60" y1="36" x2="104" y2="12"/><line class="m-draw" pathLength="1" x1="60" y1="36" x2="12" y2="60"/><line class="m-draw" pathLength="1" x1="60" y1="36" x2="108" y2="60"/><line class="m-draw" pathLength="1" x1="60" y1="36" x2="60" y2="4"/><circle class="m-in-down" cx="16" cy="12" r="5"/><circle class="m-in-down" cx="104" cy="12" r="5"/><circle class="m-in-down" cx="12" cy="60" r="5"/><circle class="m-in-down" cx="108" cy="60" r="5"/><circle class="m-in-down" cx="60" cy="4" r="5"/><circle class="m-fill m-pop" cx="60" cy="36" r="8"/></svg><p class="card__label">Leadership</p><h3>Werden Sie ein Trust-centric Leader</h3><p class="muted">Daniel B. Werner</p><p class="card__foot"><a class="textlink" href="https://conufactur.com/post/become-a-trust-centric-leader" rel="noopener" aria-label="Artikel lesen: Werden Sie ein Trust-centric Leader">Artikel lesen <svg class="btn__arrow" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4 10h11M11 5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></p></article>
+      <article class="card reveal"><svg class="motiv motiv--gen motiv--barraising" viewBox="0 0 120 72" aria-hidden="true" focusable="false"><rect class="m-grow-y" x="8" y="50" width="18" height="16"/><rect class="m-grow-y" x="36" y="40" width="18" height="26"/><rect class="m-grow-y" x="64" y="30" width="18" height="36"/><rect class="m-grow-y" x="92" y="20" width="18" height="46"/><line class="m-sand m-in-up" x1="4" y1="16" x2="116" y2="16"/></svg><p class="card__label">Recruiting</p><h3>Bar Raising: Die Kunst der Qualitätssteigerung im Einstellungsprozess</h3><p class="muted">co:nufactur</p><p class="card__foot"><a class="textlink" href="https://conufactur.com/post/bar-raising" rel="noopener" aria-label="Artikel lesen: Bar Raising: Die Kunst der Qualitätssteigerung im Einstellungsprozess">Artikel lesen <svg class="btn__arrow" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4 10h11M11 5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></p></article>
     </div>
   </div>
 </section>
 
 <section class="section section--tint" aria-labelledby="keynotes-h">
-  <div class="wrap measure">
+  <div class="wrap two-col keynote-zeile">
+    <figure class="bild-quer reveal"><img class="photo" src="assets/bilder/daniel-vortrag.jpg" srcset="assets/bilder/daniel-vortrag-800.jpg 800w, assets/bilder/daniel-vortrag.jpg 1600w" sizes="(min-width: 900px) 45vw, 100vw" width="1600" height="1067" loading="lazy" decoding="async" alt="Daniel B. Werner spricht mit Ansteckmikrofon vor Publikum und erklärt mit offener Hand."></figure>
+    
+  <div>
     <h2 id="keynotes-h" class="reveal">Keynotes</h2>
     <p class="reveal">Viele Kunden lernen uns zuerst auf einer Bühne kennen. Daniel B. Werner spricht vor bis zu 300 Menschen. </p>
     <p class="reveal"><a class="btn" href="kontakt.html">Keynote anfragen <svg class="btn__arrow" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4 10h11M11 5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></p>
+  </div>
   </div>
 </section>
 
@@ -251,6 +272,6 @@
     </ul>
   </div>
 </footer>
- 
+
 </body>
 </html>

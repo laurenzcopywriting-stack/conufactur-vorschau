@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- SEO/GEO-Kopf: Inhalt von uebergabe-grischa/seo-geo/head/change-transformation.de.html, erzeugt von bauen_seo_geo.py. Nicht von Hand ändern, sondern im Skript und neu bauen. Logo- und OG-Bildpfad sind Platzhalter (siehe LIESMICH). -->
+<title>Change &amp; Transformation: Strategie umsetzen – co:nufactur</title>
+<meta name="description" content="Wir begleiten Führung und Teams durch die Umsetzung: Leadership, Moderation, Workshops, Trainings und KI-Kompetenz, bis die Strategie im Alltag ankommt.">
+<link rel="canonical" href="https://conufactur.com/change-transformation">
+<link rel="alternate" hreflang="de" href="https://conufactur.com/change-transformation">
+<link rel="alternate" hreflang="en" href="https://conufactur.com/en/change-transformation">
+<link rel="alternate" hreflang="x-default" href="https://conufactur.com/change-transformation">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="co:nufactur">
+<meta property="og:locale" content="de_DE">
+<meta property="og:title" content="Change &amp; Transformation: Strategie umsetzen – co:nufactur">
+<meta property="og:description" content="Wir begleiten Führung und Teams durch die Umsetzung: Leadership, Moderation, Workshops, Trainings und KI-Kompetenz, bis die Strategie im Alltag ankommt.">
+<meta property="og:url" content="https://conufactur.com/change-transformation">
+<meta property="og:image" content="https://conufactur.com/assets/og-conufactur.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://conufactur.com/#organisation",
+      "name": "co:nufactur GmbH",
+      "alternateName": "co:nufactur",
+      "url": "https://conufactur.com/",
+      "logo": "https://conufactur.com/assets/logo-conufactur.png",
+      "description": "Strategie- und Change-Beratung aus München für Mittelstand und Konzerne. Business Strategy und Change & Transformation aus einer Hand, bis zur Umsetzung.",
+      "foundingDate": "2017",
+      "founder": {
+        "@id": "https://conufactur.com/team/daniel-b-werner#person"
+      },
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "Rosental 5",
+        "postalCode": "80331",
+        "addressLocality": "München",
+        "addressCountry": "DE"
+      },
+      "contactPoint": {
+        "@type": "ContactPoint",
+        "contactType": "Erstgespräch",
+        "email": "dbw@conufactur.com",
+        "telephone": "+49 170 5555967",
+        "availableLanguage": [
+          "de",
+          "en"
+        ]
+      },
+      "areaServed": "Europe",
+      "knowsAbout": [
+        "Strategieberatung",
+        "Business Strategy",
+        "Change Management",
+        "Transformation",
+        "Wachstumsstrategie",
+        "Führungskräfteentwicklung",
+        "KI im Unternehmen",
+        "Five Sets of Success",
+        "Wachstumsgleichung"
+      ],
+      "sameAs": [
+        "https://www.linkedin.com/company/conufactur"
+      ]
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://conufactur.com/#website",
+      "url": "https://conufactur.com/",
+      "name": "co:nufactur",
+      "inLanguage": [
+        "de",
+        "en"
+      ],
+      "publisher": {
+        "@id": "https://conufactur.com/#organisation"
+      }
+    },
+    {
+      "@type": "Service",
+      "@id": "https://conufactur.com/change-transformation#leistung",
+      "name": "Change & Transformation",
+      "description": "Begleitung der Umsetzung: Leadership, Moderation, Workshops, Trainings und KI-Kompetenz.",
+      "serviceType": "Change & Transformation",
+      "provider": {
+        "@id": "https://conufactur.com/#organisation"
+      },
+      "areaServed": "Europe",
+      "url": "https://conufactur.com/change-transformation"
+    }
+  ]
+}
+</script>
+<!-- /SEO/GEO-Kopf -->
+<meta name="theme-color" content="#0A1716">
+<meta name="robots" content="noindex">
+<link rel="preload" href="assets/fonts/space-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/fraunces-latin-standard-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/site.css">
+<link rel="icon" href="data:,"><!-- Favicon liefert der Umsetzer; leerer Platzhalter verhindert den 404 auf /favicon.ico -->
+<script src="assets/site.js" defer></script>
+</head>
+<body>
+<!-- co:nufactur Website v2 · Gestaltungs- und Copy-Vorlage von Laurenz Partheymüller, Stand 06.12.2026.
+     Kein Produktivcode: Umsetzung durch einen anderen Dienstleister.
+     Gelb markierte Stellen (data-freigabe="offen") brauchen Lieferung oder Freigabe durch co:nufactur. -->
+<a class="skip-link" href="#inhalt">Zum Inhalt springen</a>
+<header class="site-header">
+  <div class="wrap site-header__bar">
+    <a class="logo" href="index.html" translate="no" aria-label="co:nufactur – zur Startseite">co:nufactur</a>
+    <nav class="nav-main" aria-label="Hauptnavigation">
+      <ul>
+          <li><a href="was-wir-machen.html">Was wir machen</a></li>
+          <li><a href="wer-wir-sind.html">Wer wir sind</a></li>
+          <li><a href="wirkung.html">Wirkung</a></li>
+      </ul>
+    </nav>
+    <div class="header-actions">
+      <a class="btn btn--small" href="kontakt.html">Gespräch</a>
+      <details class="menu">
+        <summary><span class="menu__icon" aria-hidden="true"></span>Menü</summary>
+        <nav class="menu__panel" aria-label="Menü">
+          <ul>
+              <li><a href="was-wir-machen.html">Was wir machen</a></li>
+              <li><a href="wer-wir-sind.html">Wer wir sind</a></li>
+              <li><a href="wirkung.html">Wirkung</a></li>
+              <li><a href="impulse.html">Impulse</a></li>
+              <li><a href="karriere.html">Karriere</a></li>
+              <li><a href="kontakt.html">Kontakt</a></li>
+              <li class="sep"><a href="en/" hreflang="en" lang="en">English</a></li>
+          </ul>
+        </nav>
+      </details>
+    </div>
+  </div>
+</header>
+<main id="inhalt">
+
+<!-- ============ Change & Transformation, eigene Seite (Aufteilung von was-wir-machen.html, 06.12.2026). Copy wörtlich aus Fassung 3. ============ -->
+<!-- Kopf: H1 = Säulen-Headline aus Fassung 3. Darunter „Antwort zuerst“ (SEO/GEO), Formel je Satz in COPY-UNTERSEITEN.md, Runde 8. -->
+<section class="page-hero" aria-labelledby="h1">
+  <div class="wrap">
+    <p class="breadcrumb"><a href="was-wir-machen.html">Was wir machen</a> / Change &amp; Transformation</p>
+    <div class="page-hero__grid">
+    <div class="statement">
+    <p class="kicker">Change &amp; Transformation</p>
+    <h1 id="h1">Die PS auf die <em>Straße</em> bringen.</h1>
+    <p class="lead">Change &amp; Transformation bei co:nufactur ist die Begleitung von Führungskräften und Teams, deren Strategie beschlossen ist und im Alltag trotzdem wenig bewegt. Wir bleiben, bis die Initiativen umgesetzt sind, und Sie lesen den Erfolg an Kennzahlen ab, die Sie vorher mit uns festgelegt haben. Dafür greifen Coaching, Workshops, Trainings und, wenn es knirscht, Mediation ineinander, statt dass es bei einer einzelnen Schulung bleibt.</p>
+    <!-- Säulen-Lead aus Fassung 3 hier weggelassen, weil die Antwort-zuerst-Sätze ihn inhaltlich enthalten: „Wir begleiten Führung und Teams, bis die Initiativen im Alltag laufen. Mit Coaching, Workshops, Trainings und, wenn es knirscht, Mediation.“ -->
+    <p style="margin-top:28px;"><a class="btn" href="kontakt.html">Erstgespräch vereinbaren <svg class="btn__arrow" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4 10h11M11 5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></p>
+    </div>
+    <figure class="page-hero__photo"><img src="assets/ways/easy.jpg" width="1200" height="800" fetchpriority="high" decoding="async" alt="Drei Menschen sitzen bei einer Veranstaltung im Gespräch, einer gestikuliert beim Erklären."></figure>
+    </div>
+  </div>
+</section>
+
+<!-- Säule Change: USP-Karten, Schritte, ✓-Liste, Ansprechpartnerin -->
+<section class="section" id="change" aria-label="Change und Transformation im Detail">
+  <div class="wrap">
+    <h2 class="reveal" style="margin-top:0; font-size: var(--fs-h3); line-height: 1.18;">Was diese Change-Arbeit anders macht</h2>
+    <div class="cards cards--3">
+      <article class="card reveal">
+        <h3 class="card__title">Aus der Strategie, nicht von der weichen Seite.</h3>
+        <p>Wir können Ihrem Vorstand erklären, warum jede Initiative zählt.</p>
+        <p class="beleg">Daniel B. Werner war bei Deloitte Consulting, BMW und Amazon.</p>
+      </article>
+      <article class="card reveal">
+        <h3 class="card__title">Wir bleiben, wenn der Workshop vorbei ist.</h3>
+        <p>Trainings, Workshops und Coaching greifen über Monate ineinander.</p>
+        <p class="beleg">Die BayernLB begleiten wir seit drei Jahren.<!-- offen: [Freigabe] --></p>
+      </article>
+      <article class="card reveal">
+        <h3 class="card__title">Messbar statt weich.</h3>
+        <p>Vorher legen wir fest, woran Sie den Erfolg ablesen, etwa die Adoption Rate.</p>
+        <!-- offen: [BEWEIS EINFÜGEN: eine gemessene Zahl aus einem Change-Projekt, z. B. Adoption Rate vorher und nachher. In keiner Unterlage vorhanden.] -->
+      </article>
+    </div>
+
+    <h2 class="reveal" style="margin-top: clamp(40px, 6vw, 64px); font-size: var(--fs-h3); line-height: 1.18;">So läuft es ab</h2>
+    <ol class="steprow reveal">
+      <li><strong>Ursache finden.</strong> Sie behandeln die Ursache statt des Symptoms, weil wir vorher mit Führung und Teams sprechen.<!-- Technik 6 Kontrast + #13 Fakten und Nutzen --></li>
+      <li><strong>Begleiten.</strong> Ihre Leute fallen nach dem Workshop nicht ins alte Muster zurück, weil Trainings, Workshops und Coaching ineinandergreifen.<!-- #5 Was du nicht (Variation vermeiden) + Begründung --></li>
+      <li><strong>Messen.</strong> Sie zeigen Ihrem Vorstand eine Zahl statt eines Gefühls, gemessen an Kennzahlen, die Sie vorher mit uns festlegen.<!-- #20 Besser als / Kontrast; Einwand 2 aus O §4 --></li>
+    </ol>
+
+    <div class="two-col reveal" style="margin-top: clamp(40px, 6vw, 64px); align-items:start;">
+      <div>
+        <h2 style="font-size: var(--fs-h3); line-height: 1.18;">Womit wir arbeiten</h2>
+        <ul class="checks">
+          <li><svg viewBox="0 0 26 26" aria-hidden="true" focusable="false"><circle cx="13" cy="13" r="13" fill="#003C3C"/><path d="M7.5 13.6l3.6 3.6 7.4-8" fill="none" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Leadership und Führungskräfteentwicklung <span class="muted">(Mercedes-Benz, Westwing, Flixbus)</span></span></li>
+          <li><svg viewBox="0 0 26 26" aria-hidden="true" focusable="false"><circle cx="13" cy="13" r="13" fill="#003C3C"/><path d="M7.5 13.6l3.6 3.6 7.4-8" fill="none" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Workshops und Moderation <span class="muted">(Real I.S.)</span></span></li>
+          <li><svg viewBox="0 0 26 26" aria-hidden="true" focusable="false"><circle cx="13" cy="13" r="13" fill="#003C3C"/><path d="M7.5 13.6l3.6 3.6 7.4-8" fill="none" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>KI im Arbeitsalltag <span class="muted">(KI-Mindset-Keynote BayernLB)</span></span></li>
+          <li><svg viewBox="0 0 26 26" aria-hidden="true" focusable="false"><circle cx="13" cy="13" r="13" fill="#003C3C"/><path d="M7.5 13.6l3.6 3.6 7.4-8" fill="none" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Kulturwandel <span class="muted">(600 Mitarbeitende, 14 Länder, 20 Change Agents, rund sechs Monate)</span></span></li>
+          <li><svg viewBox="0 0 26 26" aria-hidden="true" focusable="false"><circle cx="13" cy="13" r="13" fill="#003C3C"/><path d="M7.5 13.6l3.6 3.6 7.4-8" fill="none" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Coaching und Mediation</span></li>
+        </ul>
+        <!-- offen: [Freigabe aller Kundennamen; Kunde des Kulturwandel-Projekts offen] -->
+      </div>
+      <div>
+        <div class="person" style="grid-template-columns: 72px 1fr;">
+          <img class="avatar" src="assets/team/anna.jpg" width="72" height="72" loading="lazy" decoding="async" alt="Anna Mücklich im Porträt">
+          <div>
+            <p class="person__role" style="margin-bottom:2px;">Ihre Ansprechpartnerin</p>
+            <h3 style="margin:0 0 4px;font-size:1.15rem;">Anna Mücklich</h3>
+            <p class="person__role">Transformation &amp; Change</p>
+          </div>
+        </div>
+        <p style="margin-top:24px;"><a class="btn" href="kontakt.html">Termin anfragen <svg class="btn__arrow" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4 10h11M11 5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Ergebnisse (Loft Film: nur Belege mit harter Zahl · 006 Testimonials), wörtlich aus Fassung 3 -->
+<section class="section section--tint" aria-labelledby="ergebnisse-h">
+  <div class="wrap">
+    <div class="statement statement--narrow section-head reveal">
+      <h2 id="ergebnisse-h">Was dabei <em>herauskam.</em></h2>
+    </div>
+    <div class="cards">
+      <article class="card reveal"><p class="card__label">Kulturveränderung</p><h3>600 Mitarbeitende, 14 Länder, rund sechs Monate.</h3><!-- offen: [Kunde und Freigabe offen] --></article>
+    </div>
+  </div>
+</section>
+
+<!-- Was wir nicht sind (Alex Fischer: ✗ + Begründung in Klammer), Ausschnitt aus Fassung 3 -->
+<section class="section" aria-labelledby="nicht-h">
+  <div class="wrap">
+    <div class="statement statement--narrow section-head reveal">
+      <h2 id="nicht-h">Was wir hier <em>nicht</em> machen.</h2>
+    </div>
+    <ul class="crosses measure mx-auto reveal">
+      <li><svg viewBox="0 0 26 26" aria-hidden="true" focusable="false"><circle cx="13" cy="13" r="12" fill="#fff" stroke="#003C3C" stroke-width="2"/><path d="M9.2 9.2l7.6 7.6M16.8 9.2l-7.6 7.6" stroke="#003C3C" stroke-width="2.4" stroke-linecap="round"/></svg><span><strong>Kein Abbauprogramm</strong> (wir machen Wachstumsprojekte, Ihr Betriebsrat ist meist Partner)</span></li>
+      <li><svg viewBox="0 0 26 26" aria-hidden="true" focusable="false"><circle cx="13" cy="13" r="12" fill="#fff" stroke="#003C3C" stroke-width="2"/><path d="M9.2 9.2l7.6 7.6M16.8 9.2l-7.6 7.6" stroke="#003C3C" stroke-width="2.4" stroke-linecap="round"/></svg><span><strong>Keine Schulung, die mit dem letzten Folientag endet</strong> (wir bleiben, bis es im Alltag läuft)</span></li>
+    </ul>
+  </div>
+</section>
+
+<!-- 11 · Zwei Wege (006 „2 Optionen Close“, keine Verknappung: Zielgruppe Blau/Rot nach 033) -->
+<section class="section section--petrol on-dark" aria-labelledby="cta-h">
+  <div class="wrap cta-person">
+    <div class="measure reveal">
+      <h2 id="cta-h">Zwei Wege von <em>hier.</em></h2>
+    </div>
+    <div class="ways reveal">
+      <div class="way"><strong>Weiter wie bisher.</strong> Die Strategie steht, und das Tagesgeschäft entscheidet, was davon passiert.</div>
+      <div class="way way--active"><strong>Oder 30 Minuten mit uns.</strong> Danach wissen Sie, wo Sie anfangen.</div>
+    </div>
+    <div class="cta-block"><a class="btn btn--light" href="kontakt.html">Erstgespräch vereinbaren <svg class="btn__arrow" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4 10h11M11 5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
+    <p class="contact-line">Daniel B. Werner · <a href="mailto:dbw@conufactur.com">dbw@conufactur.com</a> · <a href="tel:+491705555967">+49&nbsp;170&nbsp;55&nbsp;55&nbsp;967</a></p>
+    <figure class="cta-person__photo reveal"><img src="assets/team/daniel.jpg" width="560" height="700" loading="lazy" decoding="async" alt="Daniel B. Werner im Porträt"></figure>
+  </div>
+</section>
+
+</main>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <ul>
+      <li><span translate="no">co:nufactur GmbH</span></li>
+      <li>Rosental 5, 80331 München</li>
+      <li><a href="impressum.html">Impressum</a></li>
+      <li><a href="datenschutz.html">Datenschutz</a></li>
+      <li><a href="https://de.linkedin.com/company/conufactur" rel="noopener">LinkedIn</a></li>
+      <li><a href="en/" hreflang="en" lang="en">English</a></li>
+    </ul>
+  </div>
+</footer>
+<!-- Impressum, Datenschutz und die englische Fassung liefert co:nufactur bzw. der Umsetzer; die Links sind Platzhalter. -->
+</body>
+</html>

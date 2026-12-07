@@ -5,7 +5,39 @@
 
   gsap.registerPlugin(ScrollTrigger);
 
+  function vennBuehne() { return document.querySelector('[data-venn] .venn__buehne'); }
+  function vennQuer() { var b = vennBuehne(); return b && b.offsetWidth > b.offsetHeight; }
+  function vennWeg() {   // wie site.js: halbe Überlappung plus Luft, quer nie breiter als die Spalte
+    var b = vennBuehne(), k = b && b.querySelector('.venn__kreis'); if (!k) return 0;
+    var s = k.offsetWidth * 0.14 + 16;
+    if (vennQuer()) s = Math.min(s, Math.max(0, (b.parentNode.clientWidth - b.offsetWidth) / 2));
+    return s;
+  }
+  var vennEntscheid = null;   // einmal beim Start prüfen; später setzen wir die Fäden selbst
+  function vennFrei() {   // site.js hat die Fäden schon vorbereitet? Dann nicht doppelt bewegen.
+    if (vennEntscheid === null) {
+      var l = document.querySelector('[data-venn] .venn__faden line');
+      vennEntscheid = !!l && !l.style.strokeDasharray;
+    }
+    return vennEntscheid;
+  }
+
   var SZENEN = [
+    // 0 · Venn-Einstieg auf Unterseiten. Auf der Startseite bewegt site.js die Kreise; dessen Modul läuft
+    //     aber nur dort (bricht ohne Startseiten-Elemente ab). Hier dieselbe Choreografie, nur wenn site.js sie nicht übernommen hat.
+    { name: 'venn-strategie', gegen: 'venn-kultur', ziel: '[data-venn] .venn__kreis--strategie', auf: '[data-venn] .venn__buehne',
+      wenn: vennFrei, von: 'center bottom', bis: 'center 55%', weiche: true,
+      bei: { 0: { x: function () { return vennQuer() ? -vennWeg() : 0; }, y: function () { return vennQuer() ? 0 : -vennWeg(); } }, 1: { x: 0, y: 0 } } },
+    { name: 'venn-kultur', gegen: 'venn-strategie', ziel: '[data-venn] .venn__kreis--kultur', auf: '[data-venn] .venn__buehne',
+      wenn: vennFrei, von: 'center bottom', bis: 'center 55%', weiche: true,
+      bei: { 0: { x: function () { return vennQuer() ? vennWeg() : 0; }, y: function () { return vennQuer() ? 0 : vennWeg(); } }, 1: { x: 0, y: 0 } } },
+    { name: 'venn-faeden', gegen: 'venn-strategie und -kultur', ziel: '[data-venn] .venn__faden line', auf: '[data-venn] .venn__buehne',
+      wenn: vennFrei, von: 'center 85%', bis: 'center 55%', weiche: true,
+      bei: { 0: { strokeDasharray: '1 1', strokeDashoffset: 1 }, 1: { strokeDasharray: '1 1', strokeDashoffset: 0 } } },
+    { name: 'venn-knoten', gegen: 'venn-faeden', ziel: '[data-venn] .venn__knoten', auf: '[data-venn] .venn__buehne',
+      wenn: vennFrei, von: 'center 62%', bis: 'center 55%', weiche: true,
+      bei: { 0: { opacity: 0 }, 1: { opacity: 1 } } },
+
     // 4 · Berater-Karten, kleine Bildmetaphern (bewusst leise)
     { name: 'overhead-haus', gegen: 'overhead-ihr', ziel: '.bild--overhead .bild__haus', zeile: '.berater-karte',
       von: 'top 88%', bis: 'top 40%', weiche: 0.5, staffel: 0.35, umgekehrt: true,
@@ -92,6 +124,7 @@
   }
 
   function baue(sz) {
+    if (sz.wenn && !sz.wenn()) return;
     if (!sz.gegen) console.warn('[bereich] Szene ohne Gegenstück:', sz.name);
     var ziele = Array.prototype.slice.call(document.querySelectorAll(sz.ziel)).filter(function (el) {
       if (belegt(el)) { console.warn('[bereich] übersprungen, schon bewegt:', sz.name, el); return false; }

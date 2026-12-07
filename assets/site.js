@@ -56,6 +56,30 @@
 })();
 
 
+/* Linien- und Formel-Szene (Startseite). Ein System, ein Scroll-Handler, ein Renderdurchlauf.
+
+   1) Linien: Zwei feine Linien laufen vom Hero bis in die Growth Formula.
+      Oben „Strategie“ (Sand, 1,5 px), darunter „Mensch/Kultur“ (gebrochenes Weiß, 1 px).
+      Zustände entlang der Seite:
+        Start       Hero: beide parallel über die volle Breite, biegen rechts in den Randstreifen ab.
+        Auseinander Sechs Schmerzkarten: Kultur driftet nach links, Strategie bleibt rechts.
+        Vorbei      „Beide laufen aneinander vorbei.“: beide stehen am weitesten auseinander (Randspuren links und
+                    rechts des Satzes) und kreuzen sich direkt darunter im Leerraum vor der Doppelpunkt-Zeile
+                    (Strategie wechselt nach links, Kultur nach rechts). Die Kreuzung liegt bewusst nicht im Text.
+        Zusammen    Growth Formula: Strategie läuft von links, Kultur von rechts in den Bruchstrich ein;
+                    der Strich selbst ist der Doppelstrich aus beiden Linien.
+      Die Pfade werden nur bei Größenwechsel aus Ankerpunkten der Seite berechnet. Beim Scrollen ändern sich
+      ausschließlich stroke-dashoffset (Zeichnen bis zur „Feder“ auf Höhe der Formel) und transform
+      (gegenläufiges Pendeln, Höhepunkt in der Mitte per sin-Kurve, an Start und Ziel exakt null).
+      Gescrubbt, kein Autoplay. Reduzierte Bewegung: beide Linien vollständig und unbewegt.
+      Ohne JS: kein SVG; der ruhige Endzustand steht im CSS (Doppelstrich im Hero und im Bruch).
+
+   2) Formel (PAISA, ab 1100 px): Die Scroll-Position durch die rechte Spalte steuert die Growth Formula.
+      Nur transform und opacity. Unter 1100 px und bei reduzierter Bewegung bleibt der Endzustand aus dem CSS.
+
+   Doppelanimation wird hart abgefangen: Jedes Ziel, das schon eine Inline-Transform trägt, per CSS animiert
+   oder transitioniert wird, ein .reveal ist (oder in einem steckt) oder schon von der anderen Szene belegt
+   ist, wird übersprungen und in der Konsole gemeldet. */
 (function () {
   var fig = document.querySelector('.formel--szene');
   var heroRow = document.querySelector('.hero--solo .hero__row');
@@ -94,6 +118,7 @@
   function clamp(v) { return v < 0 ? 0 : v > 1 ? 1 : v; }
   function smooth(v) { return v * v * (3 - 2 * v); }
 
+  /* ---------- Formel ---------- */
   var t = {};
   ['oben', 'unten', 'strich', 'lhs', 'legende'].forEach(function (k) {
     var el = fig.querySelector('[data-formel="' + k + '"]');
@@ -136,6 +161,7 @@
     fig.setAttribute('data-zustand', 'zusammen');
   }
 
+  /* ---------- Linien ---------- */
   var NS = 'http://www.w3.org/2000/svg';
   var svg = document.createElementNS(NS, 'svg');
   svg.setAttribute('class', 'linien');
@@ -271,6 +297,14 @@
     svg.setAttribute('data-zustand', p >= 0.999 ? 'zusammen' : penY >= geo.yVorbei ? 'vorbei' : penY >= geo.yPain ? 'auseinander' : 'start');
   }
 
+  /* ---------- Zahlen (Kennzahlen unter dem Laufband) ----------
+     Gescrubbt wie die Linien: Jede Zahl zählt von 0 bis zum Zielwert, während die Zahlenreihe vom unteren
+     Bildschirmrand bis auf 55 % Bildschirmhöhe steigt, danach bleibt der Zielwert stehen. Scrollt man zurück,
+     zählt sie zurück. Der echte Wert bleibt im HTML (sr-only-Span für Screenreader und Crawler), die zählende
+     Anzeige ist aria-hidden. Format bleibt: Dezimalkomma, Leerzeichen und %-Zeichen wie im Text, tabular-nums.
+     Ohne JS und bei reduzierter Bewegung wird nichts umgebaut: Es stehen die Endwerte. */
+  /* Gilt für die Kennzahlenreihe (.stats) und das Zahlenband im Fineline-Fall (.numband); jede Reihe
+     hängt an ihrer eigenen Position. */
   var zahlen = [];
   if (!reduce.matches) {
     [['.stats', '.stat__num'], ['.numband', '.numband__num']].forEach(function (gr, gi) {
@@ -301,6 +335,12 @@
       var t = zahlText(z, p); if (t !== z.last) { z.anz.textContent = t; z.last = t; } });
   }
 
+  /* ---------- Listen (Kreuz-, Häkchen-, Analyse-, Fallzeilen) ----------
+     Gescrubbt, kein Autoplay: Jeder Punkt hängt an seiner eigenen Position. Er beginnt, wenn er 85 % der
+     Bildschirmhöhe erreicht, und steht bei 65 %. Der Punkt steigt um 20 px und blendet von 0,15 auf 1 auf;
+     gegenläufig dazu kommt die Marke (×, ✓, Sandstrich, Feldname) von links (−8 px) und der Text von rechts (+8 px).
+     Die Container tragen bewusst kein .reveal mehr, damit nichts doppelt animiert. Endzustand = CSS-Normalzustand:
+     ohne JS und bei reduzierter Bewegung stehen alle Punkte sichtbar und unbewegt. */
   var listen = [];
   if (!reduce.matches) {
     var listSel = [
@@ -343,6 +383,11 @@
     });
   }
 
+  /* ---------- Venn-Einstieg (Lösungs-Abschnitt) ----------
+     Gescrubbt: Sobald die Mitte des Diagramms den unteren Bildschirmrand erreicht, starten die Kreise getrennt
+     (ohne Überlappung) und laufen gegeneinander zusammen, bis die Mitte auf 55 % steht. Ab knapp der Hälfte des
+     Weges zeichnen sich die Fäden ein (stroke-dashoffset), zuletzt erscheinen die Über-Stellen der Bindung.
+     Nur transform, opacity und stroke-dashoffset. Reduzierte Bewegung und ohne JS: Endzustand aus dem CSS. */
   var venn = document.querySelector('[data-venn] .venn__buehne');
   var V = null;
   if (venn && !reduce.matches) {
@@ -382,6 +427,7 @@
   }
   if (reduce.addEventListener) reduce.addEventListener('change', function () { if (reduce.matches) { clearVenn(); V = null; } });
 
+  /* ---------- gemeinsamer Takt ---------- */
   var ticking = false, measuring = false;
   function render() { ticking = false; renderFormel(); renderLinien(); renderZahlen(); renderListen(); renderVenn(); }
   function request() { if (!ticking) { ticking = true; window.requestAnimationFrame(render); } }
@@ -407,4 +453,77 @@
   if ('ResizeObserver' in window) new ResizeObserver(scheduleMeasure).observe(main);
   if (wide.addEventListener) { wide.addEventListener('change', update); reduce.addEventListener('change', update); }
   update();
+})();
+
+/* ---------- Fäden im Footer (alle Seiten, 07.12.2026) ----------
+   Higgsfield-Bildfolge (assets/hero-faeden/d|m/001–061.webp, Schwarzgrund) als Band über den Footer-Links.
+   Gescrubbt, kein Autoplay: Die Welle läuft von links nach rechts, während man die letzten
+   (Footerhöhe + 60 % Bildschirmhöhe) Pixel bis zum Seitenende scrollt. Bildnummer über die Bewegungs-Tabelle,
+   damit die Welle ab dem ersten Pixel gleichmäßig läuft (der Clip selbst läuft langsam an).
+   Bilder laden erst, wenn der Footer in die Nähe kommt. Reduzierte Bewegung: nur das Standbild. */
+(function () {
+  var footer = document.querySelector('.site-footer');
+  if (!footer || !document.createElement('canvas').getContext) return;
+  var skript = document.currentScript || document.querySelector('script[src*="site.js"]');
+  var basis = new URL('hero-faeden/', skript ? skript.src : location.href.replace(/[^/]*$/, 'assets/'));
+  var klein = window.matchMedia('(max-width: 767.98px)').matches;
+  var ordner = new URL((klein ? 'm' : 'd') + '/', basis).href;
+  var BREITE = klein ? 768 : 1280, HOEHE = klein ? 300 : 500, ANZAHL = 61;
+  var BEWEGUNG = [0.000,0.004,0.008,0.012,0.017,0.024,0.032,0.039,0.048,0.057,0.069,0.081,0.094,0.107,0.121,0.137,0.154,0.171,0.189,0.208,0.229,0.250,0.272,0.296,0.319,0.342,0.365,0.387,0.410,0.432,0.455,0.478,0.501,0.524,0.548,0.572,0.595,0.620,0.644,0.669,0.697,0.720,0.743,0.766,0.790,0.809,0.828,0.847,0.863,0.878,0.894,0.909,0.921,0.935,0.946,0.955,0.966,0.976,0.981,0.992,1.000];
+  function pfad(i) { return ordner + String(i + 1).padStart(3, '0') + '.webp'; }
+
+  var band = document.createElement('div');
+  band.className = 'footer-faeden';
+  band.setAttribute('aria-hidden', 'true');
+  var still = document.createElement('img');
+  still.alt = ''; still.decoding = 'async'; still.loading = 'lazy'; still.width = BREITE; still.height = HOEHE;
+  still.src = pfad(44);                                   /* Standbild: Welle auf der rechten Hälfte */
+  band.appendChild(still);
+  footer.insertBefore(band, footer.firstChild);
+
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+  var canvas = document.createElement('canvas');
+  canvas.width = BREITE; canvas.height = HOEHE;
+  band.appendChild(canvas);
+  var ctx = canvas.getContext('2d');
+  var bilder = [], bereit = false, letzter = -1, ticking = false, gestartet = false;
+
+  function bildZu(p) { var i = 0; while (i < ANZAHL - 1 && BEWEGUNG[i + 1] <= p) i++; return i; }
+  function naechstes(idx) {
+    for (var d = 0; d < ANZAHL; d++) { if (bilder[idx - d]) return idx - d; if (bilder[idx + d]) return idx + d; }
+    return -1;
+  }
+  function zeichne() {
+    ticking = false;
+    if (!bereit) return;
+    var vh = window.innerHeight;
+    var maxScroll = document.documentElement.scrollHeight - vh;
+    var span = footer.offsetHeight + vh * 0.6;
+    var p = Math.min(1, Math.max(0, (window.scrollY - (maxScroll - span)) / span));
+    var idx = naechstes(bildZu(p));
+    if (idx < 0 || idx === letzter) return;
+    letzter = idx;
+    ctx.clearRect(0, 0, BREITE, HOEHE);
+    ctx.drawImage(bilder[idx], 0, 0, BREITE, HOEHE);
+  }
+  function anstossen() { if (!ticking) { ticking = true; requestAnimationFrame(zeichne); } }
+  function starte() {
+    if (gestartet) return; gestartet = true;
+    for (var i = 0; i < ANZAHL; i++) (function (i) {
+      var img = new Image(); img.decoding = 'async';
+      img.onload = function () {
+        bilder[i] = img;
+        if (!bereit && i === 0) { bereit = true; band.classList.add('is-seq'); }
+        anstossen();
+      };
+      img.src = pfad(i);
+    })(i);
+    window.addEventListener('scroll', anstossen, { passive: true });
+    window.addEventListener('resize', anstossen);
+  }
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (e) { if (e[0].isIntersecting) { starte(); io.disconnect(); } }, { rootMargin: '0px 0px 800px 0px' });
+    io.observe(footer);
+  } else starte();
 })();

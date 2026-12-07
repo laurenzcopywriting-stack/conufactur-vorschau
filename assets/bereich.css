@@ -1,4 +1,4 @@
-
+/* ---------- 1 · USP als große nummerierte Zeilen ---------- */
 .usp { list-style: none; margin: clamp(28px, 4vw, 44px) 0 0; padding: 0; }
 .usp__zeile {
   display: grid; grid-template-columns: minmax(0, 1fr); gap: 4px 0;
@@ -21,9 +21,11 @@
 
 @media (min-width: 860px) {
   .usp__zeile { grid-template-columns: minmax(0, 0.42fr) minmax(0, 1fr); align-items: start; gap: 0 clamp(24px, 4vw, 56px); }
+  /* Versatz: die mittlere Zeile rückt ein, damit keine starre Spalte entsteht */
   .usp__zeile:nth-child(2) .usp__text { padding-left: clamp(0px, 6vw, 96px); }
 }
 
+/* ---------- 2 · Ablauf als Spur, die sich beim Scrollen füllt ---------- */
 .spur { position: relative; margin-top: 32px; }
 .spur__schritte { list-style: none; margin: 0; padding: 0; display: grid; gap: 28px; }
 .spur__schritt { position: relative; padding-left: 40px; max-width: 46ch; }
@@ -32,6 +34,7 @@
   position: absolute; left: 0; top: 0.45em; width: 15px; height: 15px; border-radius: 50%;
   background: var(--sand); box-shadow: 0 0 0 5px #0A1716;
 }
+/* Bahn: vertikal auf schmalen Breiten */
 .spur__bahn { position: absolute; left: 7px; top: 10px; bottom: 10px; width: 1px; background: var(--line-strong); }
 .spur__fuellung { position: absolute; inset: 0; background: var(--sand); transform-origin: 50% 0; }
 
@@ -41,10 +44,12 @@
   .spur__schritt { padding-left: 0; padding-top: 28px; }
   .spur__schritt strong { font-size: clamp(1.1rem, 0.55rem + 1vw, 1.4rem); hyphens: auto; -webkit-hyphens: auto; }
   .spur__punkt { top: -34px; left: 0; }
+  /* Bahn: horizontal über den vier Schritten */
   .spur__bahn { left: 7px; right: 0; top: 7px; bottom: auto; width: auto; height: 1px; }
   .spur__fuellung { transform-origin: 0 50%; }
 }
 
+/* ---------- 3 · Ergebnisse als große Zahl ---------- */
 .ergebnis { overflow-x: clip; display: grid; gap: clamp(40px, 7vw, 88px); }
 .ergebnis__zeile { display: grid; gap: 8px; align-items: end; }
 .ergebnis__zahl {
@@ -61,13 +66,30 @@
   .ergebnis__zeile--gespiegelt .ergebnis__text { order: 1; }
 }
 
+/* ---------- 4 · Bildmetaphern in den Berater-Karten ----------
+   Overhead: Ihr Projekt (Sand) trägt ein ganzes Haus.
+   Standard: eine Vorlage, zweimal kopiert.
+   Abgang: das Team geht, Sie bleiben mit dem Konzept.
+   Endzustand steht hier; bereich.js führt nur am Scroll dorthin. */
 .bild { display: block; width: 120px; height: 72px; margin: 0 0 22px; overflow: visible; }
 .bild rect, .bild line, .bild circle { fill: none; stroke: var(--line-strong); stroke-width: 1.2; vector-effect: non-scaling-stroke; }
 .bild .bild__ihr, .bild .bild__sie { fill: var(--sand); stroke: none; }
 .bild__folie--vorlage rect, .bild__folie--vorlage line { stroke: var(--sand); }
 .bild .bild__team { opacity: 0.35; }
+/* Change-Seite: Strategie verzweigt · Begleiter bleibt · Balken bis zur Ziellinie */
 .bild .bild__ast { stroke-dasharray: 60; stroke-dashoffset: 0; }
 .bild .bild__quelle, .bild .bild__begleiter, .bild .bild__spur { stroke: var(--sand); }
 .bild .bild__begleiter { fill: var(--sand); }
 .bild .bild__ziel { stroke: var(--sand); stroke-dasharray: 3 4; }
 .bild .bild__workshop { opacity: 0.5; }
+
+/* ---------- 6 · Einsicht wie auf der Startseite (PAISA, 07.12.2026) ----------
+   Nutzt die Startseiten-Bausteine aus site.css (paisa__h3, reasons, paisa__resolve),
+   hier ohne Formel-Szene in einer ruhigen Spalte. Kein JS nötig, reveal wie überall. */
+.einsicht__inner { max-width: 760px; margin: 0 auto; }
+.einsicht__inner .paisa__h3 { margin: 0 0 20px; text-wrap: balance; }
+.einsicht__inner > .lead { margin: 0 0 12px; }
+.einsicht__inner > p:not(.lead):not(.reasons__end):not(.paisa__resolve) { margin: 0 0 28px; color: var(--text-2); }
+.einsicht__inner .reasons__end { margin: 28px 0 0; }
+.einsicht__inner .paisa__resolve { margin: clamp(48px, 7vw, 72px) 0 0; }
+.einsicht__spur { margin-top: clamp(40px, 6vw, 64px); }

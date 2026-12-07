@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
- 
+
 <title>Karriere bei co:nufactur – Strategie und Change</title>
 <meta name="description" content="Arbeiten bei co:nufactur: Strategien bis zur Umsetzung begleiten.">
 <link rel="canonical" href="https://conufactur.com/karriere">
@@ -83,25 +83,35 @@
   ]
 }
 </script>
- 
+
 <meta name="theme-color" content="#0A1716">
-<meta name="robots" content="noindex">
+<meta name="robots" content="noindex, nofollow">
 <link rel="preload" href="assets/fonts/space-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/fraunces-latin-standard-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/site.css">
-<link rel="icon" href="data:,"> 
+<link rel="stylesheet" href="assets/spur.css">
+<link rel="icon" href="data:,">
 <script src="assets/site.js" defer></script>
+<script src="vendor/gsap.min.js" defer></script>
+<script src="vendor/ScrollTrigger.min.js" defer></script>
+<script src="assets/karten.js" defer></script>
   <script src="assets/logo-web.js" defer></script>
 </head>
 <body>
- 
+
 <a class="skip-link" href="#inhalt">Zum Inhalt springen</a>
 <header class="site-header">
   <div class="wrap site-header__bar">
     <a class="logo" href="index.html" translate="no" aria-label="co:nufactur – zur Startseite">co:nufactur</a>
     <nav class="nav-main" aria-label="Hauptnavigation">
       <ul>
-          <li><a href="was-wir-machen.html">Was wir machen</a></li>
+          <li class="has-sub"><a href="was-wir-machen.html">Was wir machen</a>
+            <ul class="nav-sub">
+              <li><a href="business-strategy.html">Business Strategy</a></li>
+              <li><a href="change-transformation.html">Change &amp; Transformation</a></li>
+              <li><a href="ways-of-working.html">Ways of Working</a></li>
+            </ul>
+          </li>
           <li><a href="wer-wir-sind.html">Wer wir sind</a></li>
           <li><a href="wirkung.html">Wirkung</a></li>
       </ul>
@@ -113,6 +123,9 @@
         <nav class="menu__panel" aria-label="Menü">
           <ul>
               <li><a href="was-wir-machen.html">Was wir machen</a></li>
+              <li class="sub"><a href="business-strategy.html">Business Strategy</a></li>
+              <li class="sub"><a href="change-transformation.html">Change &amp; Transformation</a></li>
+              <li class="sub"><a href="ways-of-working.html">Ways of Working</a></li>
               <li><a href="wer-wir-sind.html">Wer wir sind</a></li>
               <li><a href="wirkung.html">Wirkung</a></li>
               <li><a href="impulse.html">Impulse</a></li>
@@ -127,13 +140,13 @@
 </header>
 <main id="inhalt">
 
- 
+
 <section class="page-hero" aria-labelledby="h1">
   <div class="wrap">
     <div class="page-hero__grid">
     <div class="statement">
     <p class="kicker">Karriere</p>
-    <h1 id="h1">Berate mit uns bis zur <em>Umsetzung</em></h1>
+    <h1 id="h1">Beraten Sie mit uns bis zur <em>Umsetzung</em></h1>
     <p class="lead">Sie arbeiten gern mit Vorständen und bleiben, bis etwas läuft? Dann sollten wir uns kennenlernen.</p>
     <p style="margin-top: 28px;"><a class="btn" href="#stellen-h">Zu den offenen Stellen <svg class="btn__arrow" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4 10h11M11 5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></p>
     </div>
@@ -151,7 +164,7 @@
         <h2 id="arbeit-h">Woran Sie bei uns <em>arbeiten</em></h2>
         <p><span translate="no">co:nufactur</span> berät Unternehmen bei Wachstum und Veränderung, in vier Feldern: Business Strategy, Change &amp; Transformation, AI-driven Organization und Lead yourself &amp; others.</p>
         <p>In jedem Feld erarbeiten wir die Lösung gemeinsam mit den Menschen beim Kunden. Damit sie dafür Zeit haben, schaffen wir mit KI und Digitalisierung Freiraum in ihrem Alltag.</p>
-        <p>Und weil Strategie und Change bei uns im selben Team sitzen, begleiten Sie ein Projekt von der Analyse bis zur Umsetzung, bei Kunden vom Mittelstand bis zum Konzern in 15 Städten. </p>
+        <p>Und weil Strategie und Change bei uns im selben Team sitzen, begleiten Sie ein Projekt von der Analyse bis zur Umsetzung, bei Kunden vom Mittelstand bis zum Konzern in 15 Städten.</p>
         <p><a class="textlink" href="ways-of-working.html">Vier Prinzipien, nach denen wir arbeiten <svg class="btn__arrow" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4 10h11M11 5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></p>
       </div>
     </div>
@@ -167,33 +180,39 @@
     </div>
     <div class="cards cards--3">
       <article class="card card--accent reveal">
+        <svg class="motiv motiv--woche" viewBox="0 0 120 72" aria-hidden="true" focusable="false"><rect class="motiv__tag" x="8" y="26" width="16" height="38"/><rect class="motiv__tag" x="30" y="26" width="16" height="38"/><rect class="motiv__tag" x="52" y="26" width="16" height="38"/><rect class="motiv__tag" x="74" y="26" width="16" height="38"/><rect class="motiv__tag" x="96" y="26" width="16" height="38"/><line class="motiv__grenze m-sand m-dash" x1="2" y1="26" x2="118" y2="26"/></svg>
         <p class="card__label">Work-Life-Balance</p>
         <h3 class="card__title">Eine echte 40-Stunden-Woche.</h3>
         <p>Dazu arbeiten Sie flexibel auch im Homeoffice.</p>
       </article>
       <article class="card card--accent reveal">
+        <svg class="motiv motiv--gehalt" viewBox="0 0 120 72" aria-hidden="true" focusable="false"><line class="motiv__spanne m-draw" pathLength="1" x1="10" y1="40" x2="110" y2="40"/><line x1="10" y1="32" x2="10" y2="48"/><line x1="110" y1="32" x2="110" y2="48"/><circle class="motiv__punkt m-fill" cx="74" cy="40" r="6"/></svg>
         <p class="card__label">Vergütung</p>
         <h3 class="card__title">Marktgerechtes Gehalt.</h3>
         <p>Dazu ein Bonus nach Leistung und eine Beteiligung an Projekterfolgen.</p>
       </article>
       <article class="card card--accent reveal">
+        <svg class="motiv motiv--einsaufeins" viewBox="0 0 120 72" aria-hidden="true" focusable="false"><circle class="motiv__du" cx="47" cy="26" r="11"/><circle class="motiv__fk m-fill" cx="73" cy="26" r="11"/><rect class="motiv__woche" x="22" y="56" width="12" height="6"/><rect class="motiv__woche" x="44" y="56" width="12" height="6"/><rect class="motiv__woche" x="66" y="56" width="12" height="6"/><rect class="motiv__woche" x="88" y="56" width="12" height="6"/></svg>
         <p class="card__label">Entwicklung</p>
         <h3 class="card__title">Jede Woche ein 1:1 mit Ihrer Führungskraft.</h3>
         <p>Dazu Coaching und Trainings, die Sie persönlich und beruflich weiterbringen.</p>
-        <p class="beleg">Beides ist bei uns Kerngeschäft: Marina Grewe verantwortet unsere Trainingsprogramme, Anna Mücklich ist systemischer Coach und Agile Coach. </p>
+        <p class="beleg">Beides ist bei uns Kerngeschäft: Marina Grewe verantwortet unsere Trainingsprogramme, Anna Mücklich ist systemischer Coach und Agile Coach.</p>
       </article>
       <article class="card card--accent reveal">
+        <svg class="motiv motiv--puls" viewBox="0 0 120 72" aria-hidden="true" focusable="false"><polyline class="motiv__puls m-draw" pathLength="1" points="4,44 34,44 42,28 50,58 58,20 66,44 116,44"/><circle class="motiv__herz m-fill" cx="100" cy="22" r="6"/></svg>
         <p class="card__label">Gesundheit</p>
         <h3 class="card__title">Eine Wellpass-Mitgliedschaft.</h3>
-        <p>Die bekommen Sie, weil uns Ihre Gesundheit am Herzen liegt. </p>
+        <p>Die bekommen Sie, weil uns Ihre Gesundheit am Herzen liegt.</p>
       </article>
       <article class="card card--accent reveal">
+        <svg class="motiv motiv--ort" viewBox="0 0 120 72" aria-hidden="true" focusable="false"><circle class="motiv__ring" cx="60" cy="36" r="32"/><circle class="motiv__ring" cx="60" cy="36" r="19"/><circle class="motiv__ort m-fill" cx="60" cy="36" r="5"/></svg>
         <p class="card__label">Büro</p>
         <h3 class="card__title">Ein Büro mitten in München.</h3>
         <p>Am Viktualienmarkt, in der Rosental 5.</p>
- 
+        
       </article>
       <article class="card card--accent reveal">
+        <svg class="motiv motiv--miteinander" viewBox="0 0 120 72" aria-hidden="true" focusable="false"><circle class="motiv__person" cx="18" cy="36" r="8"/><circle class="motiv__person" cx="40" cy="36" r="8"/><circle class="motiv__person" cx="80" cy="36" r="8"/><circle class="motiv__person" cx="102" cy="36" r="8"/><circle class="motiv__mitte m-fill" cx="60" cy="36" r="8"/></svg>
         <p class="card__label">Team</p>
         <h3 class="card__title">Ein persönliches Miteinander.</h3>
         <p>Beraterinnen und Berater, Trainer, Coaches und Psychologen arbeiten bei uns auf denselben Projekten.</p>
@@ -228,18 +247,20 @@
     </div>
     <div class="cards cards--2">
       <article class="card reveal">
+        <svg class="motiv motiv--aeste" viewBox="0 0 120 72" aria-hidden="true" focusable="false"><path class="motiv__ast m-draw" pathLength="1" d="M4 36 H44 L80 12"/><path class="motiv__ast m-draw" pathLength="1" d="M44 36 H80"/><path class="motiv__ast m-draw" pathLength="1" d="M44 36 L80 60"/><rect class="motiv__initiative m-sand" x="86" y="6" width="28" height="12"/><rect class="motiv__initiative m-sand" x="86" y="30" width="28" height="12"/><rect class="motiv__initiative m-sand" x="86" y="54" width="28" height="12"/></svg>
         <p class="card__label" translate="no">#Strategy #Consulting #Growth</p>
         <h3 class="card__title">Consultant (m/w/d) in der Strategieberatung</h3>
         <p>Sie arbeiten analytisch und strukturiert und bringen Dinge in die Umsetzung? Dann verstärken Sie unser Team in München als Strategieberaterin oder Strategieberater für Wachstum und Veränderung.</p>
         <p class="card__foot"><a class="btn" href="mailto:dbw@conufactur.com?subject=Bewerbung%20%7C%20Consultant">Bewerben Sie sich als Consultant <svg class="btn__arrow" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4 10h11M11 5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></p>
- 
+        
       </article>
       <article class="card reveal">
+        <svg class="motiv motiv--stufen" viewBox="0 0 120 72" aria-hidden="true" focusable="false"><rect class="motiv__stufe" x="8" y="54" width="24" height="12"/><rect class="motiv__stufe" x="36" y="42" width="24" height="24"/><rect class="motiv__stufe" x="64" y="30" width="24" height="36"/><rect class="motiv__stufe" x="92" y="18" width="24" height="48"/><circle class="motiv__gipfel m-fill" cx="104" cy="10" r="5"/></svg>
         <p class="card__label" translate="no">#Teamplayer #Generalist #Alleskönner</p>
         <h3 class="card__title">Praktikant/in oder Werkstudent/in (m/w/d)</h3>
         <p>Sie wollen Einblick in die Projekte von Unternehmen aus ganz verschiedenen Branchen und dabei über sich hinauswachsen? Dann sind Sie bei uns richtig.</p>
         <p class="card__foot"><a class="btn" href="mailto:dbw@conufactur.com?subject=Bewerbung%20%7C%20Praktikum">Bewerben Sie sich fürs Praktikum <svg class="btn__arrow" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4 10h11M11 5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></p>
- 
+        
       </article>
     </div>
   </div>
@@ -252,15 +273,18 @@
       <h2 id="bewerben-h">So läuft Ihre <em>Bewerbung</em></h2>
       <p>Zwischen Ihrer Mail und unserer Antwort liegen zwei Gespräche. Danach bekommen Sie innerhalb von ein paar Tagen eine persönliche Rückmeldung.</p>
       <img class="photo" src="assets/karriere/besprechung.jpg" width="1200" height="675" loading="lazy" decoding="async" alt="Drei Menschen sprechen an einem Besprechungstisch in einem offenen Büro miteinander." style="margin-top: 28px;">
- 
+      
     </div>
     <div class="split__body reveal">
-      <ol class="steps" style="margin-top: 0; grid-template-columns: minmax(0, 1fr);">
-        <li><strong>Schreiben Sie uns.</strong> Schicken Sie Ihre Bewerbung an <a href="mailto:dbw@conufactur.com?subject=Bewerbung">dbw@conufactur.com</a>. </li>
-        <li><strong>Erstes Interview: Passen wir zueinander?</strong> Virtuell oder persönlich lernen wir uns gegenseitig kennen.</li>
-        <li><strong>Zweites Interview mit Case Study: Passen Sie zur Stelle?</strong> Sie stellen uns eine Case Study vor, wir stellen Ihnen fachliche Fragen.</li>
-        <li><strong>Feedback.</strong> Ein paar Tage nach dem zweiten Gespräch bekommen Sie eine persönliche Rückmeldung, schnell und direkt.</li>
-      </ol>
+      <div class="spur spur--bewerbung">
+        <div class="spur__bahn" aria-hidden="true"><span class="spur__fuellung"></span></div>
+        <ol class="spur__schritte">
+          <li class="spur__schritt"><span class="spur__punkt" aria-hidden="true"></span><strong>Schreiben Sie uns.</strong> Schicken Sie Ihre Bewerbung an <a href="mailto:dbw@conufactur.com?subject=Bewerbung">dbw@conufactur.com</a>.</li>
+          <li class="spur__schritt"><span class="spur__punkt" aria-hidden="true"></span><strong>Erstes Interview: Passen wir zueinander?</strong> Virtuell oder persönlich lernen wir uns gegenseitig kennen.</li>
+          <li class="spur__schritt"><span class="spur__punkt" aria-hidden="true"></span><strong>Zweites Interview mit Case Study: Passen Sie zur Stelle?</strong> Sie stellen uns eine Case Study vor, wir stellen Ihnen fachliche Fragen.</li>
+          <li class="spur__schritt"><span class="spur__punkt" aria-hidden="true"></span><strong>Feedback.</strong> Ein paar Tage nach dem zweiten Gespräch bekommen Sie eine persönliche Rückmeldung, schnell und direkt.</li>
+        </ol>
+      </div>
     </div>
   </div>
 </section>
@@ -291,6 +315,6 @@
     </ul>
   </div>
 </footer>
- 
+
 </body>
 </html>
