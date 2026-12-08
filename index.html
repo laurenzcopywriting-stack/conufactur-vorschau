@@ -22,25 +22,26 @@
   .wahl__hinweis { margin-top: clamp(48px, 7vw, 88px); color: var(--text-2); max-width: 60ch; }
   @media (min-width: 960px) { .wahl__item a { grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); align-items: center; gap: 48px; } }
   @media (prefers-reduced-motion: reduce) { .wahl__bild { transition: none; } .wahl__item a:hover .wahl__bild { transform: none; } }
+  .wahl__favorit { display: inline-block; margin-bottom: 12px; padding: 5px 12px; border-radius: 999px; background: var(--sand); color: var(--ground); font-size: 14px; font-weight: 600; }
 </style>
 </head>
 <body>
 <main class="wahl">
   <div class="wrap">
     <h1>Die neue Website von co:nufactur</h1>
-    <p class="wahl__intro">Die Inhalte stehen, für die Gestaltung gibt es drei Richtungen. Wählen Sie eine aus, um die Website darin anzusehen. Die Unterseiten zeigen in allen drei Fällen die erste Richtung.</p>
+    <p class="wahl__intro">Die Inhalte stehen, für die Gestaltung gibt es drei Richtungen. Wählen Sie eine aus, um die Website darin anzusehen. Meine Empfehlung steht oben, dahinter folgen die beiden anderen in meiner Reihenfolge. Die Unterseiten zeigen vorerst noch Richtung 2.</p>
     <ul class="wahl__liste">
+      <li class="wahl__item"><a href="startseite-variante-b.html">
+        <span class="wahl__bild"><img src="auswahl/b.jpg" width="1280" height="800" alt="Startseite in Petrol mit gewebten Fäden im Hintergrund"><img src="auswahl/b-2.jpg" width="1280" height="800" alt="Weiter unten: Fäden ziehen sich durch die Seite"></span>
+        <span><span class="wahl__favorit">Mein Favorit</span><h2>Richtung 1: Petrol und Gewebe</h2><p>Das echte Petrol der Marke, Agave als Akzent. Hinter der ganzen Seite webt sich beim Scrollen ein Stoff: oben lose Fäden, am Ende das fertige Gewebe.</p><span class="wahl__los">Diese Richtung ansehen →</span></span>
+      </a></li>
       <li class="wahl__item"><a href="startseite.html">
         <span class="wahl__bild"><img src="auswahl/aktuell.jpg" width="1280" height="800" alt="Startseite in Petrol-Schwarz mit Sand-Akzent"><img src="auswahl/aktuell-2.jpg" width="1280" height="800" alt="Weiter unten: Karten mit typischen Problemen"></span>
-        <span><h2>Richtung 1: Nacht und Sand</h2><p>Fast schwarzes Petrol, warmer Sand als Akzent, Fraunces für Überschriften. Ruhig und hochwertig, wie ein Abend mit gedämpftem Licht.</p><span class="wahl__los">Diese Richtung ansehen →</span></span>
+        <span><h2>Richtung 2: Nacht und Sand</h2><p>Fast schwarzes Petrol, warmer Sand als Akzent, Fraunces für Überschriften. Ruhig und hochwertig, wie ein Abend mit gedämpftem Licht.</p><span class="wahl__los">Diese Richtung ansehen →</span></span>
       </a></li>
       <li class="wahl__item"><a href="startseite-variante-a.html">
         <span class="wahl__bild"><img src="auswahl/a.jpg" width="1280" height="800" alt="Startseite hell auf Weiß mit Petrol-Akzent"><img src="auswahl/a-2.jpg" width="1280" height="800" alt="Weiter unten: helle Karten"></span>
-        <span><h2>Richtung 2: Papier und Petrol</h2><p>Hell auf dem Grundweiß der Marke, Petrol als einziger Akzent, Agave für ruhige Flächen, eine einzige Schrift. Am nächsten am heutigen Auftritt.</p><span class="wahl__los">Diese Richtung ansehen →</span></span>
-      </a></li>
-      <li class="wahl__item"><a href="startseite-variante-b.html">
-        <span class="wahl__bild"><img src="auswahl/b.jpg" width="1280" height="800" alt="Startseite in Petrol mit gewebten Fäden im Hintergrund"><img src="auswahl/b-2.jpg" width="1280" height="800" alt="Weiter unten: Fäden ziehen sich durch die Seite"></span>
-        <span><h2>Richtung 3: Petrol und Gewebe</h2><p>Das echte Petrol der Marke, Agave als Akzent. Hinter der ganzen Seite webt sich beim Scrollen ein Stoff: oben lose Fäden, am Ende das fertige Gewebe.</p><span class="wahl__los">Diese Richtung ansehen →</span></span>
+        <span><h2>Richtung 3: Papier und Petrol</h2><p>Hell auf dem Grundweiß der Marke, Petrol als einziger Akzent, Agave für ruhige Flächen, eine einzige Schrift. Am nächsten am heutigen Auftritt.</p><span class="wahl__los">Diese Richtung ansehen →</span></span>
       </a></li>
     </ul>
     <p class="wahl__hinweis">Vorschau, nicht öffentlich und nicht für Suchmaschinen. Kundenstimmen, einige Fotos und das Video sind noch Platzhalter.</p>
