@@ -105,9 +105,11 @@
 <link rel="icon" href="data:,">
 <script src="assets/site.js" defer></script>
 <link rel="stylesheet" href="assets/bereich.css">
+<link rel="stylesheet" href="assets/schiene.css">
 <script src="vendor/gsap.min.js" defer></script>
 <script src="vendor/ScrollTrigger.min.js" defer></script>
 <script src="assets/bereich.js" defer></script>
+<script src="assets/schiene.js" defer></script>
   <script src="assets/logo-web.js" defer></script>
 </head>
 <body>
@@ -130,7 +132,7 @@
       </ul>
     </nav>
     <div class="header-actions">
-      <a class="btn btn--small" href="kontakt.html">Gespräch</a>
+      <a class="btn btn--small" href="kontakt.html"><span>Erstgespräch<span class="cta-zusatz"> vereinbaren</span></span></a>
       <details class="menu">
         <summary><span class="menu__icon" aria-hidden="true"></span>Menü</summary>
         <nav class="menu__panel" aria-label="Menü">
@@ -209,7 +211,10 @@
       
       <p class="lead lead--sub inner-voice">Vielleicht denken Sie jetzt: <q>Die Präsentation war gut. Passiert ist wenig.</q> Oder: <q>Jeder Bereich hat eine andere Idee, wo unser Wachstum liegt.</q></p>
     </div>
-    <div class="cards cards--3">
+    
+    <div class="schiene">
+      <div class="schiene__leiste">
+      <div class="cards cards--3 schiene__spur">
       
       <article class="card reveal berater-karte">
         <svg class="bild bild--overhead" viewBox="0 0 120 72" aria-hidden="true" focusable="false">
@@ -246,6 +251,9 @@
         <h3>Abgang</h3>
         <p>Nach der Präsentation ist das Team weg. Die Umsetzung bleibt bei Ihnen.</p>
       </article>
+    </div>
+      </div>
+      <div class="schiene__fortschritt" aria-hidden="true"><span></span></div>
     </div>
     <p class="pain__end center reveal">Bleibt die Frage: Wo liegt Ihr Wachstum wirklich, und wie kommt es in Ihren Jahresplan?</p>
   </div>

@@ -1198,3 +1198,30 @@ main { position: relative; }
 .nav-main .nav-sub a:hover { background: var(--surface); color: var(--sand); }
 .menu__panel li.sub a { padding-left: 30px; font-weight: 400; color: var(--text-2); }
 .menu__panel li.sub a:hover { color: var(--sand); }
+
+/* Header-CTA nach den Swipe-Vorlagen: Verb + Nutzen-Nomen („Erstgespräch vereinbaren“, Laurenz 08.12.2026).
+   Auf schmalen Schirmen reicht der Platz neben dem Menü nur für „Erstgespräch“. */
+@media (max-width: 720px) { .cta-zusatz { display: none; } }
+
+/* Kennzahlen: drei statt vier Kacheln, seit die 90 % in der USP-Überschrift stehen (Laurenz 08.12.2026). */
+@media (min-width: 640px) { .stats:has(> li:nth-child(3):last-child) { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+
+/* „mit PS auf die Straße.“ als Formel-1-Bremsung (Laurenz 08.12.2026): Beim Anfahren reißt die Geschwindigkeit
+   die Buchstaben auseinander (--spreiz, je Buchstabe ein Vielfaches), beim Bremsen taucht die Karosserie ein paar
+   Zentimeter nach vorn (translateX + Neigung nach vorn), die Abstände ziehen sich wie eine Feder unter Null zusammen
+   und federn zurück. Nur transform, einmalig beim Laden. Ohne JS oder bei reduzierter Bewegung steht der Satz still. */
+@property --spreiz { syntax: '<length>'; inherits: true; initial-value: 0px; }
+.h1-schuss.gesplittet .w { white-space: nowrap; }
+.h1-schuss.gesplittet .z { display: inline-block; transform: translateX(calc(var(--i) * var(--spreiz))); }
+@keyframes strasse-feder {
+  0%   { transform: translateX(-115vw) skewX(-20deg); --spreiz: .22em; filter: blur(9px); opacity: 0; }
+  10%  { opacity: 1; }
+  46%  { transform: translateX(0) skewX(-14deg); --spreiz: .14em; filter: blur(0); }
+  58%  { transform: translateX(2.4%) skewX(-9deg); --spreiz: -.035em; }
+  70%  { transform: translateX(-1%) skewX(5deg); --spreiz: .045em; }
+  81%  { transform: translateX(.45%) skewX(-2deg); --spreiz: -.015em; }
+  91%  { transform: translateX(-.12%) skewX(.6deg); --spreiz: .004em; }
+  100% { transform: none; --spreiz: 0px; filter: none; opacity: 1; }
+}
+.js .hero--solo h1 .h1-schuss.gesplittet { animation: strasse-feder 1.6s cubic-bezier(.2, .7, .25, 1) .35s both; transform-origin: 50% 90%; }
+@media (prefers-reduced-motion: reduce) { .js .hero--solo h1 .h1-schuss.gesplittet { animation: none; } }

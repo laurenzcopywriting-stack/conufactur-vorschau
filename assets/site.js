@@ -528,3 +528,33 @@
     io.observe(footer);
   } else starte();
 })();
+
+/* „mit PS auf die Straße.“ in Buchstaben zerlegen, damit die Feder-Animation die Abstände dehnen kann
+   (CSS: strasse-feder). Die h1 bekommt den ganzen Satz als aria-label, sonst liest der Screenreader Buchstabe für Buchstabe. */
+(function () {
+  var s = document.querySelector('.hero--solo h1 .h1-schuss');
+  if (!s || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var h = s.closest('h1');
+  h.setAttribute('aria-label', h.textContent.replace(/­/g, '').replace(/\s+/g, ' ').trim());
+  var i = 0;
+  (function zerlege(el) {
+    Array.prototype.slice.call(el.childNodes).forEach(function (n) {
+      if (n.nodeType === 3) {
+        var f = document.createDocumentFragment();
+        n.textContent.split(/(\s+)/).forEach(function (teil) {
+          if (!teil) return;
+          if (/^\s+$/.test(teil)) { f.appendChild(document.createTextNode(teil)); i++; return; }
+          var w = document.createElement('span');
+          w.className = 'w'; w.setAttribute('aria-hidden', 'true');
+          Array.from(teil).forEach(function (c) {
+            var z = document.createElement('span');
+            z.className = 'z'; z.style.setProperty('--i', i++); z.textContent = c; w.appendChild(z);
+          });
+          f.appendChild(w);
+        });
+        el.replaceChild(f, n);
+      } else if (n.nodeType === 1) { zerlege(n); }
+    });
+  })(s);
+  s.classList.add('gesplittet');
+})();

@@ -1,0 +1,13 @@
+.schiene__fortschritt { display: none; }
+.schiene--scrub .schiene__leiste {
+  container-type: inline-size; overflow: hidden;
+  margin: 0 calc(-1 * var(--gutter)); padding: 4px var(--gutter) 6px;
+}
+.schiene--scrub .schiene__spur.cards {
+  display: grid; grid-auto-flow: column; grid-template-columns: none;
+  grid-auto-columns: calc(100cqi * 0.84); width: max-content; will-change: transform;
+}
+@media (min-width: 700px) { .schiene--scrub .schiene__spur.cards { grid-auto-columns: calc((100cqi - 16px) / 1.8); } }
+@media (min-width: 1100px) { .schiene--scrub .schiene__spur.cards { grid-auto-columns: calc((100cqi - 32px) / 2.6); } }
+.schiene--scrub .schiene__fortschritt { display: block; position: relative; height: 1px; margin-top: 22px; background: var(--line-strong); }
+.schiene__fortschritt span { position: absolute; inset: 0; background: var(--sand); transform: scaleX(0); transform-origin: 0 50%; }

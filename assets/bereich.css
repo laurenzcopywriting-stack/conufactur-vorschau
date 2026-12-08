@@ -122,7 +122,7 @@
 .skala__ergebnis-text { margin: 0 0 24px; color: var(--text-2); font-size: var(--fs-lead); line-height: 1.5; min-height: 6.5em; }
 .skala__ergebnis-text p { margin: 0 0 10px; }
 .skala__ergebnis-text .skala__titel { font-family: var(--font-serif); font-weight: 400; font-size: clamp(1.5rem, 2.6vw, 2rem); line-height: 1.15; color: var(--text); margin-bottom: 12px; text-wrap: balance; }
-.skala__ansatz { color: var(--text); }
+.skala__ansatz { color: var(--text); margin-top: 20px !important; }
 .skala__ansatz span { display: block; margin-bottom: 4px; font-family: var(--font-head); font-weight: 500; font-size: 0.78rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--sand); }
 .skala__fussnote { margin: 0 0 22px; font-size: var(--fs-small, .875rem); color: var(--text-2); }
 
@@ -130,3 +130,4 @@
 .sterne { position: relative; display: block; width: max-content; margin-bottom: 4px; font-style: normal; letter-spacing: 3px; color: var(--line-strong); font-size: 1rem; line-height: 1; }
 .sterne::before { content: "★★★★★"; }
 .sterne::after { content: "★★★★★"; position: absolute; left: 0; top: 0; overflow: hidden; white-space: nowrap; color: var(--sand); width: calc(var(--wert) / 5 * 100%); }
+/* Block 8 (Schiene) liegt seit 08.12.2026 in assets/schiene.css, weil auch impulse.html ihn nutzt. */

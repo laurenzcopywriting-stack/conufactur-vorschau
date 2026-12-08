@@ -158,10 +158,12 @@
 <link rel="icon" href="data:,">
 <script src="assets/site.js" defer></script>
 <link rel="stylesheet" href="assets/bereich.css">
+<link rel="stylesheet" href="assets/schiene.css">
 <script src="vendor/gsap.min.js" defer></script>
 <script src="vendor/ScrollTrigger.min.js" defer></script>
 <script src="assets/bereich.js" defer></script>
 <script src="assets/skala.js" defer></script>
+<script src="assets/schiene.js" defer></script>
 <script src="assets/karten.js" defer></script>
   <script src="assets/logo-web.js" defer></script>
 </head>
@@ -185,7 +187,7 @@
       </ul>
     </nav>
     <div class="header-actions">
-      <a class="btn btn--small" href="kontakt.html">Gespräch</a>
+      <a class="btn btn--small" href="kontakt.html"><span>Erstgespräch<span class="cta-zusatz"> vereinbaren</span></span></a>
       <details class="menu">
         <summary><span class="menu__icon" aria-hidden="true"></span>Menü</summary>
         <nav class="menu__panel" aria-label="Menü">
@@ -260,13 +262,19 @@
       <p class="lead lead--sub inner-voice">Vielleicht denken Sie jetzt: <q>Die Workshops waren gut. Danach lief alles weiter wie vorher.</q> Oder: <q>Für Veränderung bleibt keine Zeit, das Tagesgeschäft frisst alles.</q></p>
     </div>
     <p class="pain__intro center reveal">Sobald der Wandel neben dem Tagesgeschäft laufen muss:</p>
-    <div class="cards cards--3" style="margin-top:0;">
+    
+    <div class="schiene">
+      <div class="schiene__leiste">
+      <div class="cards cards--3 schiene__spur">
       <article class="card reveal"><svg class="motiv motiv--gen motiv--nebenher" viewBox="0 0 120 72" aria-hidden="true" focusable="false"><rect class="m-grow-x" x="4" y="14" width="112" height="16"/><rect class="m-fill m-shrink-x" x="4" y="44" width="26" height="8"/></svg><h3>Wandel läuft nebenher</h3><p>Die Umsetzung ist ein Projekt neben dem Tagesgeschäft. Sobald es eng wird, gewinnt das Tagesgeschäft.</p></article>
       <article class="card reveal"><svg class="motiv motiv--gen motiv--warum" viewBox="0 0 120 72" aria-hidden="true" focusable="false"><path class="m-draw m-sand" pathLength="1" d="M8 20 H66"/><circle class="m-pop" cx="92" cy="20" r="8"/><circle class="m-in-up" cx="24" cy="56" r="6"/><circle class="m-in-up" cx="48" cy="56" r="6"/><circle class="m-in-up" cx="72" cy="56" r="6"/><circle class="m-in-up" cx="96" cy="56" r="6"/></svg><h3>Das Warum fehlt</h3><p>Ihre Leute merken, wenn die Führung selbst nicht hinter dem Wandel steht. Dann wartet jeder ab.</p></article>
       <article class="card reveal"><svg class="motiv motiv--gen motiv--zuviel" viewBox="0 0 120 72" aria-hidden="true" focusable="false"><line class="m-in-down" x1="4" y1="8" x2="100" y2="8"/><line class="m-in-down" x1="4" y1="17" x2="74" y2="17"/><line class="m-in-down" x1="4" y1="26" x2="108" y2="26"/><line class="m-in-down" x1="4" y1="35" x2="62" y2="35"/><line class="m-in-down" x1="4" y1="44" x2="92" y2="44"/><line class="m-in-down" x1="4" y1="53" x2="80" y2="53"/><rect class="m-fill m-shrink-x" x="4" y="62" width="22" height="6"/></svg><h3>Zu viel auf einmal</h3><p>Viele Projekte laufen parallel, und keiner weiß mehr, welches zählt. Die Kraft ist weg, bevor der Wandel beginnt.</p></article>
       <article class="card reveal"><svg class="motiv motiv--gen motiv--silos" viewBox="0 0 120 72" aria-hidden="true" focusable="false"><rect class="m-grow-y" x="52" y="8" width="16" height="58"/><rect class="m-grow-y" x="76" y="8" width="16" height="58"/><rect class="m-grow-y" x="100" y="8" width="16" height="58"/><circle class="m-fill m-slide-l" cx="36" cy="37" r="6"/></svg><h3>Strukturen bremsen</h3><p>Die Strategie verlangt eine neue Arbeitsweise, Silos und alte Abläufe verlangen die alte. Meist gewinnen die Abläufe.</p></article>
       <article class="card reveal"><svg class="motiv motiv--gen motiv--kurve" viewBox="0 0 120 72" aria-hidden="true" focusable="false"><polyline class="m-draw" pathLength="1" points="4,60 30,60 44,18 74,18 88,60 116,60"/><circle class="m-fill m-in-down" cx="110" cy="60" r="5"/></svg><h3>Die Schulung endet am letzten Tag</h3><p>Ihre Leute besuchen eine Copilot-Schulung. Danach arbeiten alle weiter wie vorher.</p></article>
       <article class="card reveal"><svg class="motiv motiv--gen motiv--plakat" viewBox="0 0 120 72" aria-hidden="true" focusable="false"><rect class="m-sand m-in-down" x="34" y="4" width="52" height="30"/><line class="m-sand m-in-down" x1="42" y1="14" x2="78" y2="14"/><line class="m-sand m-in-down" x1="42" y1="23" x2="68" y2="23"/><circle class="m-in-up" cx="30" cy="58" r="6"/><circle class="m-in-up" cx="50" cy="58" r="6"/><circle class="m-in-up" cx="70" cy="58" r="6"/><circle class="m-in-up" cx="90" cy="58" r="6"/></svg><h3>Kultur bleibt Plakat</h3><p>Die Werte hängen an der Wand. Im Verhalten der Führung ändert sich nichts.</p></article>
+    </div>
+      </div>
+      <div class="schiene__fortschritt" aria-hidden="true"><span></span></div>
     </div>
     <p class="pain__end center reveal">Bleibt die Frage: Wie kommt die Strategie in den Alltag, ohne dass das Tagesgeschäft liegen bleibt?</p>
   </div>
@@ -389,7 +397,10 @@
       <h2 id="formate-h">Womit wir Ihre Leute <em>begleiten</em></h2>
       <p class="lead">Sie buchen nur, was Ihre Strategie braucht. Meist greifen mehrere Formate ineinander.</p>
     </div>
-    <div class="cards cards--3">
+    
+    <div class="schiene">
+      <div class="schiene__leiste">
+      <div class="cards cards--3 schiene__spur">
       <article class="card reveal">
         <svg class="motiv motiv--gen motiv--fuehren" viewBox="0 0 120 72" aria-hidden="true" focusable="false"><circle class="m-fill m-slide-l" cx="90" cy="36" r="7"/><circle class="m-in-up" cx="22" cy="36" r="6"/><circle class="m-in-up" cx="42" cy="36" r="6"/><circle class="m-in-up" cx="62" cy="36" r="6"/></svg>
         <p class="card__label">Führungskräfte</p>
@@ -426,6 +437,9 @@
         <p>Konflikte unter der Oberfläche kommen auf den Tisch, bevor sie Bereiche oder das Führungsteam blockieren.</p>
         <p class="beleg">Anna Mücklich ist systemischer Business-Coach und Agile Coach.</p>
       </article>
+    </div>
+      </div>
+      <div class="schiene__fortschritt" aria-hidden="true"><span></span></div>
     </div>
     <figure class="bild-band reveal" style="margin-top: clamp(48px, 7vw, 80px); margin-bottom: 0;"><img class="photo" src="assets/bilder/workshop.jpg" srcset="assets/bilder/workshop-800.jpg 800w, assets/bilder/workshop.jpg 1600w" sizes="(min-width: 1180px) 1100px, 100vw" width="1600" height="1067" loading="lazy" decoding="async" alt="Eine Beraterin steht vor dem Bildschirm und moderiert, drei Teilnehmende sitzen am langen Besprechungstisch und hören zu."></figure>
     
