@@ -190,7 +190,7 @@ a:hover > .pfeil { transform: translateX(4px); }
 .zahl__text { display: block; margin-top: 12px; color: var(--sub); font-size: var(--fs-lead); }
 .logos { list-style: none; margin: clamp(72px, 10vw, 136px) 0 0; padding: 28px 0 0; border-top: 1px solid var(--line); display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 36px 24px; align-items: center; }
 @media (min-width: 820px) { .logos { grid-template-columns: repeat(5, minmax(0, 1fr)); } }
-.logos img { max-height: 34px; width: auto; max-width: 130px; filter: grayscale(1) brightness(0) invert(1); opacity: .7; }
+.logos img { max-height: 34px; width: auto; max-width: 130px; filter: grayscale(1) brightness(0); opacity: .72; }
 .platzhalter-hinweis { margin-top: 16px; font-size: .8125rem; color: var(--sub); }
 .stimme { margin: clamp(72px, 10vw, 136px) 0 0; max-width: 56rem; }
 .stimme blockquote { margin: 0; font-size: clamp(1.5rem, 3vw, 2.75rem); font-weight: 300; line-height: 1.2; letter-spacing: -0.02em; }
@@ -250,16 +250,6 @@ a:hover > .pfeil { transform: translateX(4px); }
 }
 
 /* ---------- Ergänzungen Runde 2: Einstiege im Hero, Kausalkette, Passung, Gewebe ---------- */
-.einstiege { position: relative; z-index: 2; display: grid; grid-template-columns: 1fr; border-top: 1px solid rgba(244,244,239,.28); }
-@media (min-width: 820px) { .einstiege { grid-template-columns: 1fr 1fr; } .einstiege a + a { border-left: 1px solid rgba(244,244,239,.28); } }
-.einstiege a { display: flex; align-items: center; gap: 18px; padding: clamp(18px, 2.6vw, 32px) var(--m); text-decoration: none;
-  font-size: clamp(1.375rem, 2.6vw, 2.5rem); font-weight: 300; letter-spacing: -0.025em; line-height: 1.1; transition: background-color .4s var(--e-out); }
-.einstiege a + a { border-top: 1px solid rgba(244,244,239,.28); }
-@media (min-width: 820px) { .einstiege a + a { border-top: 0; } }
-.einstiege a:hover { background: rgba(244,244,239,.08); }
-.einstiege__pfeil { width: clamp(28px, 3vw, 44px); height: auto; flex: none; transition: transform .45s var(--e-out); }
-.einstiege a:hover .einstiege__pfeil { transform: translate(4px, 4px); }
-
 .kette { list-style: none; margin: clamp(48px, 7vw, 104px) 0 0; padding: 0; counter-reset: k; }
 .kette li { display: grid; gap: 8px 32px; padding: clamp(22px, 2.6vw, 36px) 0; border-top: 1px solid var(--line); }
 .kette li:last-child { border-bottom: 1px solid var(--line); }
@@ -279,3 +269,27 @@ a:hover > .pfeil { transform: translateX(4px); }
 .kopfzeile h2 { max-width: 18ch; }
 
 .kreise__gewebe .halo { stroke: var(--bg); stroke-width: 1.4; opacity: 1; }
+
+/* Wer wir sind: Gruppenbild und Zusammenspiel nebeneinander (Aufbau aus Runde 1) */
+.teil { display: grid; gap: clamp(32px, 4vw, 64px); align-items: end; }
+@media (min-width: 1000px) { .teil { grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 32px; } .teil__bild { grid-column: 1 / span 7; } .teil__text { grid-column: 8 / -1; } }
+.teil__bild img { width: 100%; aspect-ratio: 1380 / 1080; object-fit: cover; }
+.teil__text h2 { font-size: clamp(2rem, 3.4vw, 3.25rem); max-width: 14ch; }
+.teil__text p { margin-top: 20px; color: var(--sub); font-size: var(--fs-lead); line-height: 1.5; max-width: var(--measure); }
+.teil__text p + p { margin-top: 14px; }
+.person__feld { font-size: .875rem; }
+
+/* Rücklauf 13.12.2026: Belege oben ohne sichtbare Überschrift, Fineline mit Zeilen, Passung mit zwei Überschriften, zwei Wege */
+#impact .zahlen { margin-top: 0; }
+.fall__body h3 { font-size: clamp(1.5rem, 2.5vw, 2.25rem); letter-spacing: -0.025em; line-height: 1.15; max-width: 24ch; }
+.fall__zeilen { margin: 24px 0 0; display: grid; gap: 0; max-width: 40rem; }
+.fall__zeilen > div { display: grid; grid-template-columns: 7rem 1fr; gap: 16px; padding: 12px 0; border-top: 1px solid var(--line); }
+.fall__zeilen dt { font-weight: 500; }
+.fall__zeilen dd { margin: 0; color: var(--sub); }
+.passung__h { font-size: clamp(1.75rem, 3vw, 2.75rem); letter-spacing: -0.03em; }
+.wege { margin-top: clamp(32px, 4vw, 56px); display: grid; gap: 24px; max-width: 64rem; }
+@media (min-width: 900px) { .wege { grid-template-columns: 1fr 1fr; column-gap: clamp(32px, 4vw, 64px); } }
+.wege p { border-top: 1px solid var(--line); padding-top: 18px; color: var(--sub); font-size: var(--fs-lead); line-height: 1.45; }
+.wege strong { color: var(--fg); font-weight: 500; display: block; margin-bottom: 4px; }
+.wege > div > p { border-top-color: var(--fg); }
+.wege .knopf { margin-top: 28px; }
