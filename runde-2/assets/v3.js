@@ -55,14 +55,14 @@
     worte.concat(ruhig).forEach(function (el) { el.classList.add('ist-sichtbar'); });
   }
 
-  /* ---------- 4 · Kreise (gescrubbt, gegenläufig) ---------- */
+  /* ---------- 4 · Kreise (gescrubbt, gegenläufig) ----------
+     Die Kreise laufen beim Scrollen zusammen. Das Gewebe ist immer auf die tatsächliche Schnittmenge beschnitten
+     (Clip-Kreise wandern mit), es wächst also aus der Überlappung heraus und steht nie neben den Kreisen. */
   var buehne = document.querySelector('[data-kreise]'), K = null;
   if (buehne && !reduce.matches) {
-    var k1 = buehne.querySelector('.kreis--strategie'), k2 = buehne.querySelector('.kreis--change');
-    var faeden = [].slice.call(buehne.querySelectorAll('.faden line'));
-    var knoten = buehne.querySelector('.knoten');
-    faeden.forEach(function (l) { l.style.strokeDasharray = '1 1'; });
-    K = { k1: k1, k2: k2, faeden: faeden, knoten: knoten, last: -1 };
+    K = { k1: buehne.querySelector('.kreis--strategie'), k2: buehne.querySelector('.kreis--change'),
+          ca: buehne.querySelector('[data-clip="a"]'), cb: buehne.querySelector('[data-clip="b"]'),
+          gewebe: buehne.querySelector('.kreise__gewebe'), last: -1 };
   }
   function clamp(v) { return Math.max(0, Math.min(1, v)); }
   function smooth(t) { return t * t * (3 - 2 * t); }
@@ -73,15 +73,15 @@
     if (q === K.last) return;
     K.last = q;
     var quer = buehne.offsetWidth > buehne.offsetHeight;
-    var s = K.k1.offsetWidth * 0.14 + 12;
+    var d = K.k1.offsetWidth, s = d * 0.14 + 12;
     if (quer) s = Math.min(s, Math.max(0, (buehne.parentNode.clientWidth - buehne.offsetWidth) / 2));
-    var off = ((1 - q) * s).toFixed(1);
-    var ax = quer ? 'translateX' : 'translateY';
-    K.k1.style.transform = q >= 1 ? '' : ax + '(-' + off + 'px)';
-    K.k2.style.transform = q >= 1 ? '' : ax + '(' + off + 'px)';
-    var w = clamp((q - 0.4) / 0.55);
-    K.faeden.forEach(function (l) { l.style.strokeDashoffset = (1 - w).toFixed(3); });
-    if (K.knoten) K.knoten.style.opacity = clamp((q - 0.85) / 0.15).toFixed(3);
+    var off = (1 - q) * s, ax = quer ? 'translateX' : 'translateY';
+    K.k1.style.transform = q >= 1 ? '' : ax + '(-' + off.toFixed(1) + 'px)';
+    K.k2.style.transform = q >= 1 ? '' : ax + '(' + off.toFixed(1) + 'px)';
+    var u = off / d * 100;                 /* Versatz in SVG-Einheiten (Kreisdurchmesser = 100) */
+    K.ca.setAttribute('cx', (50 - u).toFixed(2));
+    K.cb.setAttribute('cx', (122 + u).toFixed(2));
+    K.gewebe.style.opacity = clamp((q - 0.3) / 0.5).toFixed(3);
   }
 
   /* ---------- gemeinsamer Takt ---------- */
