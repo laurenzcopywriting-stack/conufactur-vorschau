@@ -456,3 +456,7 @@ a:hover > .pfeil { transform: translateX(4px); }
   .js .schiene-mobil { scroll-snap-type: none; }
 }
 @media (max-width: 699px) and (prefers-reduced-motion: reduce) { .js .schiene-mobil { scroll-snap-type: x mandatory; } .schiene-mobil > * { scroll-snap-align: start; } }
+
+
+.es-loesung { margin-top: clamp(88px, 11vw, 168px); padding-top: clamp(48px, 6vw, 88px); border-top: 1px solid var(--line); }
+.abschluss__h { margin-top: clamp(88px, 11vw, 160px); }
