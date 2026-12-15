@@ -237,3 +237,29 @@
   }, { passive: true });
   reihen.forEach(function (r) { r.el.addEventListener('touchstart', function () { r.ist = null; }, { passive: true }); });
 })();
+
+(function () {
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  document.querySelectorAll('[data-kin]').forEach(function (kin) {
+    if (reduce) return;
+    var cells = Array.prototype.slice.call(kin.children), words = kin.dataset.kin.split(' ');
+    function show(word) {
+      var letters = word.split(''), hi = Math.floor(Math.random() * letters.length);
+      cells.forEach(function (c, i) {
+        setTimeout(function () { c.classList.add('out'); }, i * 35);
+        setTimeout(function () {
+          c.className = 'pre';
+          c.textContent = i < letters.length ? letters[i] : (i === letters.length ? ':' : '');
+          if (i === hi) c.classList.add('hi');
+          if (i === letters.length) c.classList.add('cur');
+          void c.offsetWidth; c.classList.remove('pre');
+        }, 420 + i * 45);
+      });
+    }
+    function start() { words.forEach(function (w, i) { setTimeout(function () { show(w); }, 200 + i * 1700); }); }
+    if ('IntersectionObserver' in window) {
+      var io = new IntersectionObserver(function (e) { if (e[0].isIntersecting) { io.disconnect(); start(); } }, { threshold: .4 });
+      io.observe(kin);
+    } else start();
+  });
+})();
