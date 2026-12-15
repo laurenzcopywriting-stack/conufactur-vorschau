@@ -1,3 +1,7 @@
+/* co:nufactur – Runde 2. Wenige, ruhige Bewegungen (Feedback: „keine 13 Animationen“):
+   1. Farbwechsel des Grunds je Abschnitt, 2. Überschriften Wort für Wort, 3. ruhiges Einblenden,
+   4. die zwei Kreise laufen beim Scrollen zusammen (gescrubbt), 5. Menü. Dazu Film-Pause und Kopfzeile.
+   Reduzierte Bewegung: alles steht im Endzustand, der Farbwechsel springt ohne Übergang (CSS). */
 (function () {
   'use strict';
   var reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
@@ -20,6 +24,7 @@
   function kopfzeile() {
     var ueber = hero ? hero.getBoundingClientRect().bottom > 72 : false;
     kopf.classList.toggle('ist-gescrollt', !ueber && window.scrollY > 10);
+    kopf.classList.toggle('ist-ueber-film', ueber);
   }
 
   /* ---------- 2 · Überschriften Wort für Wort ---------- */
@@ -125,4 +130,110 @@
       if (film.paused) { film.play(); filmStatus(true); } else { film.pause(); filmStatus(false); }
     });
   }
+})();
+
+/* ---------- Schwebende Zahlen (Laurenz, 13.12.2026: „reinschweben … leicht größer … in den Raum“, wie Runde 1) ----------
+   Gilt für jede Kennzahl mit .zahl in einer Liste .zahlen. Gescrubbt, nichts läuft von allein:
+   Fortschritt --p (0..1) aus der Scrollstrecke (Oberkante bei 90 % bis 45 % der Fensterhöhe).
+   Die Zahl zählt von 0 auf ihren Wert hoch und gleitet dabei leicht vergrößert von der Seite (abwechselnd links/rechts),
+   der Text darunter steigt gegenläufig (gegen: Zahl seitlich, Text vertikal).
+   Ohne JS und bei reduzierter Bewegung: Endwert, keine Bewegung. Screenreader lesen den Endwert aus aria-label. */
+(function () {
+  'use strict';
+  var zahlen = [].slice.call(document.querySelectorAll('.zahlen .zahl'));
+  if (!zahlen.length) return;
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
+  var VON = 0.90, BIS = 0.45;
+  var Z = zahlen.map(function (el, i) {
+    var roh = el.textContent.trim();
+    var m = roh.match(/^([^\d]*)([\d.,]+)(.*)$/);
+    var li = el.closest('li');
+    if (li && !li.getAttribute('aria-label')) li.setAttribute('aria-label', [].slice.call(li.children).map(function (c) { return c.textContent.trim(); }).join(' '));
+    if (li) [].slice.call(li.children).forEach(function (c) { c.setAttribute('aria-hidden', 'true'); });
+    if (li) li.style.setProperty('--seite', i % 2 ? 1 : -1);
+    if (!m) return { el: el, li: li, roh: roh };
+    var dezimal = m[2].indexOf(',') > -1 ? m[2].split(',')[1].length : 0;
+    var ziel = parseFloat(m[2].replace(/\./g, '').replace(',', '.'));
+    return { el: el, li: li, roh: roh, vor: m[1], nach: m[3], ziel: ziel, dez: dezimal, last: -1 };
+  });
+  var fmt = function (v, d) { return v.toLocaleString('de-DE', { minimumFractionDigits: d, maximumFractionDigits: d }); };
+  function clamp(v) { return v < 0 ? 0 : v > 1 ? 1 : v; }
+  function ease(t) { return 1 - Math.pow(1 - t, 3); }
+  function render() {
+    var vh = window.innerHeight;
+    Z.forEach(function (z) {
+      if (!z.li) return;
+      var p = reduce.matches ? 1 : clamp((vh * VON - z.li.getBoundingClientRect().top) / (vh * (VON - BIS)));
+      p = Math.round(p * 200) / 200;
+      if (p === z.last) return;
+      z.last = p;
+      z.li.style.setProperty('--p', p.toFixed(3));
+      if (z.ziel !== undefined) z.el.textContent = p >= 1 ? z.roh : z.vor + fmt(z.ziel * ease(p), z.dez) + z.nach;
+    });
+  }
+  var tick = false;
+  function anfrage() { if (!tick) { tick = true; window.requestAnimationFrame(function () { tick = false; render(); }); } }
+  window.addEventListener('scroll', anfrage, { passive: true });
+  window.addEventListener('resize', anfrage);
+  if (reduce.addEventListener) reduce.addEventListener('change', anfrage);
+  render();
+})();
+
+/* ---------- Ziffern der Kette: Fortschritt --p je Listenpunkt (gescrubbt, Oberkante bei 92 % bis 50 % der Fensterhöhe) ---------- */
+(function () {
+  'use strict';
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var punkte = [].slice.call(document.querySelectorAll('.kette li'));
+  if (!punkte.length) return;
+  var VON = 0.92, BIS = 0.50;
+  function clamp(v) { return v < 0 ? 0 : v > 1 ? 1 : v; }
+  function render() {
+    var vh = window.innerHeight;
+    punkte.forEach(function (li) {
+      var p = clamp((vh * VON - li.getBoundingClientRect().top) / (vh * (VON - BIS)));
+      li.style.setProperty('--p', (Math.round(p * 200) / 200).toFixed(3));
+    });
+  }
+  var tick = false;
+  function anfrage() { if (!tick) { tick = true; window.requestAnimationFrame(function () { tick = false; render(); }); } }
+  window.addEventListener('scroll', anfrage, { passive: true });
+  window.addEventListener('resize', anfrage);
+  render();
+})();
+
+/* ---------- Team-Reihe und Kartenschienen (.schiene-mobil, Unterseiten): seitwärts am Scroll (Laurenz 15.12.2026: „automatische Scroll-Animation seitwärts“) ----------
+   Nur wo die Reihe breiter ist als ihr Platz (mobil, .team--kompakt als Wischreihe). Während die Reihe vom unteren
+   Bildschirmrand (90 %) bis 20 % Höhe wandert, läuft sie von der ersten bis zur letzten Person durch. Gescrubbt, nichts
+   läuft von allein: Hält man an, steht die Reihe. Wischen bleibt möglich. Bei reduzierter Bewegung bleibt sie stehen. */
+(function () {
+  'use strict';
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var reihen = [].slice.call(document.querySelectorAll('.team--kompakt, .schiene-mobil')).map(function (el) { return { el: el, ist: null }; });
+  if (!reihen.length) return;
+  var VON = 0.9, BIS = 0.2, WEICHE = 0.14, laeuft = false, letzteY = window.scrollY;
+  function clamp(v) { return v < 0 ? 0 : v > 1 ? 1 : v; }
+  function ziel(r) {
+    var max = r.el.scrollWidth - r.el.clientWidth;
+    if (max <= 2) return null;
+    var vh = window.innerHeight, top = r.el.getBoundingClientRect().top;
+    return clamp((vh * VON - top) / (vh * (VON - BIS))) * max;
+  }
+  function schritt() {
+    var weiter = false;
+    reihen.forEach(function (r) {
+      var z = ziel(r); if (z === null) return;
+      if (r.ist === null) r.ist = r.el.scrollLeft;
+      var d = z - r.ist;
+      if (Math.abs(d) > 0.5) { r.ist += d * WEICHE; weiter = true; } else { r.ist = z; }
+      r.el.scrollLeft = r.ist;
+    });
+    laeuft = weiter;
+    if (weiter) window.requestAnimationFrame(schritt);
+  }
+  window.addEventListener('scroll', function () {
+    if (Math.abs(window.scrollY - letzteY) < 1) return;   /* nur senkrechtes Scrollen treibt die Reihe */
+    letzteY = window.scrollY;
+    if (!laeuft) { laeuft = true; window.requestAnimationFrame(schritt); }
+  }, { passive: true });
+  reihen.forEach(function (r) { r.el.addEventListener('touchstart', function () { r.ist = null; }, { passive: true }); });
 })();
