@@ -215,8 +215,10 @@
   function ziel(r) {
     var max = r.el.scrollWidth - r.el.clientWidth;
     if (max <= 2) return null;
-    var vh = window.innerHeight, top = r.el.getBoundingClientRect().top;
-    return clamp((vh * VON - top) / (vh * (VON - BIS))) * max;
+    var vh = window.innerHeight, box = r.el.getBoundingClientRect(), von = vh * VON, bis = vh * BIS;
+    /* Ab 700 px (17.12.2026): erst loslaufen, wenn Porträts und Namen im Bild stehen, fertig kurz unter der Kopfzeile */
+    if (window.innerWidth >= 700) { von = Math.min(von, vh - box.height); bis = Math.min(vh * 0.11, von - 120); }
+    return clamp((von - box.top) / (von - bis)) * max;
   }
   function schritt() {
     var weiter = false;
