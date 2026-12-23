@@ -1,7 +1,7 @@
-/* co:nufactur – Runde 2. Wenige, ruhige Bewegungen (Feedback: „keine 13 Animationen“):
-   1. Farbwechsel des Grunds je Abschnitt, 2. Überschriften Wort für Wort, 3. ruhiges Einblenden,
-   4. die zwei Kreise laufen beim Scrollen zusammen (gescrubbt), 5. Menü. Dazu Film-Pause und Kopfzeile.
-   Reduzierte Bewegung: alles steht im Endzustand, der Farbwechsel springt ohne Übergang (CSS). */
+/* co:nufactur – Feedback Loop #2 (23.12.2026): Bewegung nur an wenigen Stellen.
+   1. Hero-Überschrift Wort für Wort, 2. die zwei Kreise (gescrubbt), 3. Kennzahlen gleiten kurz herein, ohne Hochzählen,
+   4. Team-Reihe läuft am Scroll seitwärts. Dazu Kopfzeile, Menü, Film-Pause, Kontaktformular (Vorschau).
+   Reduzierte Bewegung: alles steht im Endzustand. */
 (function () {
   'use strict';
   var reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
@@ -10,7 +10,7 @@
   /* ---------- 1 · Farbwechsel ---------- */
   var flaechen = [].slice.call(document.querySelectorAll('[data-farbe]'));
   function farbe() {
-    var mitte = window.innerHeight * 0.5, aktiv = null;
+    var mitte = 36, aktiv = null;   /* Kopfzeile nimmt die Farbe des Abschnitts an, der unter ihr liegt */
     for (var i = 0; i < flaechen.length; i++) {
       var r = flaechen[i].getBoundingClientRect();
       if (r.top <= mitte && r.bottom > mitte) { aktiv = flaechen[i]; break; }
@@ -54,7 +54,7 @@
     worte.forEach(zerlege);
     var io = new IntersectionObserver(function (eintraege) {
       eintraege.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('ist-sichtbar'); io.unobserve(e.target); } });
-    }, { rootMargin: '0px 0px -12% 0px', threshold: 0.15 });
+    }, { rootMargin: '0px', threshold: 0 });
     worte.concat(ruhig).forEach(function (el) { io.observe(el); });
   } else {
     worte.concat(ruhig).forEach(function (el) { el.classList.add('ist-sichtbar'); });
@@ -80,6 +80,7 @@
     var quer = buehne.offsetWidth > buehne.offsetHeight;
     var d = K.k1.offsetWidth, s = d * 0.14 + 12;
     if (quer) s = Math.min(s, Math.max(0, (buehne.parentNode.clientWidth - buehne.offsetWidth) / 2));
+    if (!quer) s = Math.min(s, 26);   /* mobil: nie in den Text darüber */
     var off = (1 - q) * s, ax = quer ? 'translateX' : 'translateY';
     K.k1.style.transform = q >= 1 ? '' : ax + '(-' + off.toFixed(1) + 'px)';
     K.k2.style.transform = q >= 1 ? '' : ax + '(' + off.toFixed(1) + 'px)';
@@ -133,32 +134,22 @@
 })();
 
 /* ---------- Schwebende Zahlen (Laurenz, 13.12.2026: „reinschweben … leicht größer … in den Raum“, wie Runde 1) ----------
-   Gilt für jede Kennzahl mit .zahl in einer Liste .zahlen. Gescrubbt, nichts läuft von allein:
-   Fortschritt --p (0..1) aus der Scrollstrecke (Oberkante bei 90 % bis 45 % der Fensterhöhe).
-   Die Zahl zählt von 0 auf ihren Wert hoch und gleitet dabei leicht vergrößert von der Seite (abwechselnd links/rechts),
-   der Text darunter steigt gegenläufig (gegen: Zahl seitlich, Text vertikal).
-   Ohne JS und bei reduzierter Bewegung: Endwert, keine Bewegung. Screenreader lesen den Endwert aus aria-label. */
+   Gilt für jede .zahl in einer Liste .zahlen. Der Wert steht von Anfang an da (Feedback Loop #2: nie bei „0“),
+   die Zahl gleitet nur kurz herein. Fortschritt --p (0..1): Oberkante bei 100 % bis 72 % der Fensterhöhe. */
 (function () {
   'use strict';
   var zahlen = [].slice.call(document.querySelectorAll('.zahlen .zahl'));
   if (!zahlen.length) return;
   var reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
-  var VON = 0.90, BIS = 0.45;
+  var VON = 1, BIS = 0.72;
   var Z = zahlen.map(function (el, i) {
-    var roh = el.textContent.trim();
-    var m = roh.match(/^([^\d]*)([\d.,]+)(.*)$/);
     var li = el.closest('li');
     if (li && !li.getAttribute('aria-label')) li.setAttribute('aria-label', [].slice.call(li.children).map(function (c) { return c.textContent.trim(); }).join(' '));
     if (li) [].slice.call(li.children).forEach(function (c) { c.setAttribute('aria-hidden', 'true'); });
     if (li) li.style.setProperty('--seite', i % 2 ? 1 : -1);
-    if (!m) return { el: el, li: li, roh: roh };
-    var dezimal = m[2].indexOf(',') > -1 ? m[2].split(',')[1].length : 0;
-    var ziel = parseFloat(m[2].replace(/\./g, '').replace(',', '.'));
-    return { el: el, li: li, roh: roh, vor: m[1], nach: m[3], ziel: ziel, dez: dezimal, last: -1 };
+    return { li: li, last: -1 };
   });
-  var fmt = function (v, d) { return v.toLocaleString('de-DE', { minimumFractionDigits: d, maximumFractionDigits: d }); };
   function clamp(v) { return v < 0 ? 0 : v > 1 ? 1 : v; }
-  function ease(t) { return 1 - Math.pow(1 - t, 3); }
   function render() {
     var vh = window.innerHeight;
     Z.forEach(function (z) {
@@ -168,7 +159,6 @@
       if (p === z.last) return;
       z.last = p;
       z.li.style.setProperty('--p', p.toFixed(3));
-      if (z.ziel !== undefined) z.el.textContent = p >= 1 ? z.roh : z.vor + fmt(z.ziel * ease(p), z.dez) + z.nach;
     });
   }
   var tick = false;
@@ -176,28 +166,6 @@
   window.addEventListener('scroll', anfrage, { passive: true });
   window.addEventListener('resize', anfrage);
   if (reduce.addEventListener) reduce.addEventListener('change', anfrage);
-  render();
-})();
-
-/* ---------- Ziffern der Kette: Fortschritt --p je Listenpunkt (gescrubbt, Oberkante bei 92 % bis 50 % der Fensterhöhe) ---------- */
-(function () {
-  'use strict';
-  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  var punkte = [].slice.call(document.querySelectorAll('.kette li'));
-  if (!punkte.length) return;
-  var VON = 0.92, BIS = 0.50;
-  function clamp(v) { return v < 0 ? 0 : v > 1 ? 1 : v; }
-  function render() {
-    var vh = window.innerHeight;
-    punkte.forEach(function (li) {
-      var p = clamp((vh * VON - li.getBoundingClientRect().top) / (vh * (VON - BIS)));
-      li.style.setProperty('--p', (Math.round(p * 200) / 200).toFixed(3));
-    });
-  }
-  var tick = false;
-  function anfrage() { if (!tick) { tick = true; window.requestAnimationFrame(function () { tick = false; render(); }); } }
-  window.addEventListener('scroll', anfrage, { passive: true });
-  window.addEventListener('resize', anfrage);
   render();
 })();
 
@@ -240,28 +208,13 @@
   reihen.forEach(function (r) { r.el.addEventListener('touchstart', function () { r.ist = null; }, { passive: true }); });
 })();
 
+/* ---------- Kontaktformular: In der Vorschau wird nichts gesendet. In Webflow übernimmt das native Formular (Grischa). ---------- */
 (function () {
-  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  document.querySelectorAll('[data-kin]').forEach(function (kin) {
-    if (reduce) return;
-    var cells = Array.prototype.slice.call(kin.children), words = kin.dataset.kin.split(' ');
-    function show(word) {
-      var letters = word.split(''), hi = Math.floor(Math.random() * letters.length);
-      cells.forEach(function (c, i) {
-        setTimeout(function () { c.classList.add('out'); }, i * 35);
-        setTimeout(function () {
-          c.className = 'pre';
-          c.textContent = i < letters.length ? letters[i] : (i === letters.length ? ':' : '');
-          if (i === hi) c.classList.add('hi');
-          if (i === letters.length) c.classList.add('cur');
-          void c.offsetWidth; c.classList.remove('pre');
-        }, 420 + i * 45);
-      });
-    }
-    function start() { words.forEach(function (w, i) { setTimeout(function () { show(w); }, 200 + i * 1700); }); }
-    if ('IntersectionObserver' in window) {
-      var io = new IntersectionObserver(function (e) { if (e[0].isIntersecting) { io.disconnect(); start(); } }, { threshold: .4 });
-      io.observe(kin);
-    } else start();
+  'use strict';
+  var f = document.querySelector('[data-formular]');
+  if (!f) return;
+  f.addEventListener('submit', function (e) {
+    e.preventDefault();
+    f.querySelector('.formular__status').textContent = 'Das ist die Vorschau der Website, Ihre Nachricht wurde nicht gesendet.';
   });
 })();

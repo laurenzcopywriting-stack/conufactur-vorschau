@@ -75,35 +75,3 @@
   window.addEventListener('load', messen);
   messen();
 })();
-
-
-/* Eckdaten im Kopf: Zahl schwebt von der Seite und leicht größer in den Raum, Text steigt gegenläufig auf
-   (gleiches Muster wie die Ergebnis-Zahlen auf Change & Transformation). Oberkante 95 % bis 35 % der Fensterhöhe, weich nachgezogen. */
-(function () {
-  'use strict';
-  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  var VON = 0.95, BIS = 0.35, WEICHE = 0.1;
-  var zeilen = [].slice.call(document.querySelectorAll('[data-scrub]')).map(function (el) { return { el: el, ist: 0, soll: 0 }; });
-  if (!zeilen.length) return;
-  function clamp(v) { return v < 0 ? 0 : v > 1 ? 1 : v; }
-  function messen() {
-    var vh = window.innerHeight;
-    zeilen.forEach(function (z) { z.soll = clamp((vh * VON - z.el.getBoundingClientRect().top) / (vh * (VON - BIS))); });
-  }
-  var laeuft = false;
-  function schritt() {
-    var weiter = false;
-    zeilen.forEach(function (z) {
-      var d = z.soll - z.ist;
-      if (Math.abs(d) > 0.001) { z.ist += d * WEICHE; weiter = true; } else { z.ist = z.soll; }
-      z.el.style.setProperty('--p', z.ist.toFixed(3));
-    });
-    laeuft = weiter;
-    if (weiter) window.requestAnimationFrame(schritt);
-  }
-  function anstoss() { messen(); if (!laeuft) { laeuft = true; window.requestAnimationFrame(schritt); } }
-  messen();
-  zeilen.forEach(function (z) { z.ist = z.soll; z.el.style.setProperty('--p', z.ist.toFixed(3)); });
-  window.addEventListener('scroll', anstoss, { passive: true });
-  window.addEventListener('resize', anstoss);
-})();
